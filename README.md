@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./crates/cangie-app/assets/icon.svg" alt="cangie" width="128" />
+  <img src="./crates/cangie-app/assets/icon.svg" alt="Cangie" width="128" />
 </p>
 
 <h1 align="center">Cangie</h1>
 
 <p align="center">
-  A lighter, faster, more comfortable desktop editor.
+  A fast, lightweight desktop IDE for the Cangjie programming language, built with Rust and CPUI.
 </p>
 
 <p align="center">
@@ -13,170 +13,142 @@
 </p>
 
 <p align="center">
-  <a href="https://cangie.si"><img alt="Website" src="https://img.shields.io/badge/Website-cangie.si-black" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" /></a>
+  <a href="https://github.com/DEEIX-AI/Winc"><img alt="Based on Winc" src="https://img.shields.io/badge/Based%20on-Winc%200.2-111" /></a>
   <a href="https://github.com/DEEIX-AI/cpui"><img alt="Built with CPUI" src="https://img.shields.io/badge/Built%20with-CPUI-6e40c9" /></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-b7410e" />
   <img alt="Platforms" src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Linux%20%7C%20Windows-555" />
 </p>
 
-<p align="center">
-  <a href="https://cangie.si/downloads"><img alt="Download Cangie" src="./.github/assets/download-en.svg" /></a>
-</p>
-
 ## Overview
 
-cangie is a desktop editor built with Rust and [CPUI](https://github.com/DEEIX-AI/cpui), our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.
+**Cangie** is a native desktop editor and lightweight IDE tailored for **Cangjie (仓颉)** development. Built on top of [Winc](https://github.com/DEEIX-AI/Winc) 0.2 and [CPUI](https://github.com/DEEIX-AI/cpui) (`cpui-render`), it combines sub-second startup and gigabyte-scale file performance with a first-class Cangjie workflow: compiled DFA syntax highlighting, `cjfmt` formatting, `LSPServer` intelligence, `cjpm` project management, and `lldb-vscode` DAP debugging.
 
-Cangie is pronounced /wɪŋk/, like *wink*. 
+## Cangjie Workflow
 
-A blink takes 100–400 ms; Cangie goes from a cold start to its first frame in 95 ms, ready in the wink of an eye.
+- **Syntax & Navigation**: Ahead-of-time compiled DFA syntax highlighting for `.cj` and `.cj.d` files, plus lightweight symbol and definition navigation (`extend`, `prop`, `macro`, `redef`, `operator`, etc.).
+- **Language Service (`LSPServer`)**: Automatic `LSPServer` discovery from `cangjie.sdkPath`, `PATH`, `CANGJIE_HOME`, and `~/.cjv`, with automatic `CANGJIE_HOME` and Linux `LD_LIBRARY_PATH` environment setup for completion, diagnostics, hover, definitions, references, rename, and code actions.
+- **Formatting (`cjfmt`)**: Whole-file and range formatting powered by `cjfmt`.
+- **Project & Run Configurations (`cjpm`)**: Create new Cangjie projects and `.cj` files from the start page or command palette; automatically detects `cjpm.toml` (`build`, `test`, `run`), with a **top-bar run configuration selector & run button** and **status bar quick actions** (Build / Test / Run / Debug).
+- **Debugging (`cangie-dap` + `lldb-vscode`)**: Gutter breakpoints (toggle, enable/disable, conditional breakpoints, persisted per project), call stack navigation, expandable variables, watch expressions, interactive expression evaluation, and a debug console.
 
-| Measure | Result |
-| --- | --- |
-| Cold start to first frame | 95 ms |
-| Memory with a 100 MB file open | 35 MB |
-| Opening a 3.9 GB file with 41 million lines | 154 ms |
-| Keystroke to frame | 1.0 ms |
-| Frame time while scrolling | 0.6 ms |
+### Cangjie SDK & Debugger Notes
 
-Measured on macOS; results vary with hardware and system load.
+Cangie automatically locates `cjc`, `cjpm`, `cjfmt`, `LSPServer`, and `lldb-vscode` via:
 
-## Features
+1. `cangjie.sdkPath` in your Cangie `config.json`
+2. `PATH` and `CANGJIE_HOME`
+3. `~/.cjv`
+
+You can also configure debugging overrides in `config.json`:
+
+```json
+{
+  "cangjie": {
+    "sdkPath": "/path/to/cangjie"
+  },
+  "debug": {
+    "adapter": "/path/to/lldb-vscode",
+    "program": "/path/to/debug/binary"
+  }
+}
+```
+
+On Linux, the Cangjie SDK's `lldb-vscode` (LLDB 15) links against `libpython3.11`. Cangie checks `CANGIE_PYTHON311_HOME`, then `~/.local/share/cangjie/python-3.11.*`, and falls back to the system `libpython3.11`. You can also override the adapter path with `CANGIE_DEBUG_ADAPTER`.
+
+## Editor Features
 
 | Area | Capabilities |
 | --- | --- |
-| Editing | Multiple cursors, find and replace, split panes, native input methods, smooth scrolling in gigabyte-sized files, and a Vim mode that also works in previews, the file tree, and Git logs |
-| Syntax | Highlighting for common programming, markup, data, and configuration languages, with lightweight go-to-definition and find usages that need no language server |
-| Formatting | Whole-file formatting through rustfmt, Prettier, Black, Ruff, gofmt, and other external tools |
-| Preview | Markdown with math and Mermaid diagrams, images, SVG, PDF and LaTeX (macOS and Windows), Word documents, and spreadsheets, with the source one click away |
-| Git | Side-by-side diffs with word-level highlights, all uncommitted changes in one tab, staging by hunk, committing selected lines, push, a commit graph, and blame |
-| Project | A file tree, quick open, and project search that follows `.gitignore`, in the sidebar or a dialog, with results as a list or a tree |
-| Terminal | An integrated terminal with split panes and tab groups that loads project Python environments automatically; save run configurations in `.cangie/run.json`, or run the current Python or shell script in the terminal |
-| Remote | Experimental SSH remote: edit, search, format, use Git, and open terminals in folders on Linux, macOS and Windows hosts; on Windows, open folders in WSL distributions |
-| Interface | Sixteen built-in light and dark themes, your own themes from JSON files, and a complete interface in English and Simplified Chinese |
-| Modules | Git, the terminal, and SSH remote can each be turned off; the start page sets up appearance, theme, language, and modules on first launch |
-| Updates | Signed in-app updates on all three platforms, with the release notes shown after each update |
-
-On touchscreens, tap to press buttons and place the caret, double-tap to select a word, swipe to scroll, drag scrollbars and dividers, and hold for 500 ms to open the context menu. On Windows, the title bar and window edges also respond to touch, with the same snapping as the mouse.
-
-Image, SVG, and PDF previews zoom with Ctrl (⌘ on macOS) and the wheel, a pinch, or Ctrl/⌘ with `+`, `-`, and `0`, keeping the point under the pointer in place. Scroll or drag to pan, and double-click to fit the window again.
-
-## Platforms
-
-| Platform | Requirements | Package |
-| --- | --- | --- |
-| macOS | macOS 11 or later, Apple silicon or Intel | Disk image |
-| Linux | x86_64 or ARM64, glibc 2.28 or later, X11 or Wayland | AppImage, deb, rpm, Arch repository |
-| Windows | Windows 10 1809 or later, x86_64 or ARM64 | NSIS, MSI, portable ZIP, winget, Scoop |
-
-Download cangie from [cangie.si](https://cangie.si/downloads); every version is on [GitHub Releases](https://github.com/DEEIX-AI/Cangie/releases). cangie is developed and tested mainly on macOS.
-
-On Windows, cangie is also available through winget and Scoop. winget installs update in the app; Scoop installs update with `scoop update cangie`.
-
-```powershell
-winget install DEEIX-AI.Cangie
-scoop bucket add extras; scoop install extras/cangie
-```
-
-On Arch Linux and Arch-based distributions such as CachyOS and Omarchy (x86_64), install cangie from the official repository; it then updates with `sudo pacman -Syu`.
-
-```bash
-sudo pacman -S cangie
-```
-
-To use the signed cangie repository instead, run this command. It adds the repository ahead of the others so that pacman installs and updates cangie from it; running it again reorders an earlier setup.
-
-```bash
-curl --proto '=https' --tlsv1.2 -fLO https://cangie.si/releases/arch/install-arch.sh && sudo bash install-arch.sh
-```
-
-The portable ZIP keeps settings and state in the `data` folder beside `cangie.exe`. Without that folder, they are kept in the user profile.
+| Editing | Multiple cursors, find and replace, split panes, native input methods, smooth scrolling in gigabyte-sized files, and Vim mode (also works in previews, file tree, and Git logs) |
+| Languages & LSP | Compiled DFA highlighting for 76 languages, plus generic LSP client support (`cangie-lsp`) |
+| Formatting | Built-in support for `cjfmt`, `rustfmt`, Prettier, Black, Ruff, `gofmt`, and other external formatters |
+| Preview | Markdown (math & Mermaid), images, SVG, PDF and LaTeX (macOS/Windows), Word documents, and spreadsheets |
+| Git | Side-by-side diffs with word-level highlights, unified uncommitted changes tab, hunk/line staging, commit graph, and blame |
+| Project | File tree, quick open, and `.gitignore`-aware project search in sidebar or dialog (list or tree view) |
+| Terminal | Integrated split terminal with tab groups, automatic Python venv activation, `.cangie/run.json` run configurations, and top-bar run controls |
+| Remote | Experimental SSH remote editing/search/Git/terminal (Linux, macOS, Windows hosts) and WSL folder support on Windows |
+| Interface | Sixteen built-in light and dark themes, custom JSON themes, and full English / Simplified Chinese localization |
 
 ## Command Line
 
 ```bash
-cangie .                  # open the current folder
-cangie file.rs:12:5       # open a file at a line and column
-cangie --wait file        # wait until the tab closes, for example as the Git editor
-cargo build 2>&1 | cangie -   # read standard input
+cangie .                      # open the current folder
+cangie src/main.cj:12:5       # open a file at a specific line and column
+cangie --wait file.cj         # wait until the tab closes (e.g. as Git editor)
+cjpm build 2>&1 | cangie -    # read standard input
 ```
-
-The Windows installers, winget, Scoop, and the deb, rpm, and Arch packages put `cangie` on `PATH`; the portable ZIP does not. On macOS, choose **Cangie → Install cangie Command…** in the menu bar or run **Shell Command: Install cangie Command** from the command palette; for the AppImage, use the command palette.
-
-On macOS the app is launched by the system and does not inherit the environment of your shell. Run `cangie --new-instance` to keep it.
 
 ## Building from Source
 
-cangie builds with Rust 1.99.1; `rust-toolchain.toml` selects the toolchain automatically.
+Cangie builds with Rust **1.99.1** (`rust-toolchain.toml` selects the toolchain automatically).
 
 ```bash
-cargo run --release                 # build and run
-cargo run --release -- <path>       # open a file or folder
+# Build and run in release mode
+cargo run --release
+
+# Open a specific file or Cangjie project
+cargo run --release -- /path/to/cangjie-project
 ```
 
-For versioning, signing configuration and release workflows, see [Releasing cangie](release/README.md).
+### Local Install on Linux (`~/.local`)
+
+```bash
+cargo build --release -p cangie -p cangie-pty -p cangie-server
+
+mkdir -p ~/.local/bin ~/.local/lib/cangie \
+  ~/.local/share/icons/hicolor/scalable/apps \
+  ~/.local/share/applications
+
+install -m 755 target/release/cangie ~/.local/bin/cangie
+install -m 755 target/release/cangie-pty ~/.local/bin/cangie-pty
+install -m 755 target/release/cangie-server ~/.local/lib/cangie/cangie-server-Linux-x86_64
+install -m 644 crates/cangie-app/assets/icon.svg ~/.local/share/icons/hicolor/scalable/apps/cangie.svg
+```
+
+Make sure `~/.local/bin` is in your `PATH`.
 
 ## Development
 
 ```bash
-cargo xtask test                    # test the crates changed since HEAD on macOS and Linux
-cargo xtask test --all              # test the whole workspace on macOS and Linux
-cargo clippy --workspace --all-targets -- -D warnings
+cargo xtask test                                          # test crates affected since HEAD (macOS/Linux)
+cargo xtask test --all                                    # test the entire workspace (macOS/Linux)
+cargo clippy --workspace --all-targets -- -D warnings     # strict lint check
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
-cargo xtask bench                   # measure startup, memory, and scrolling against budgets
+cargo test -p cangie-dap --test real_cangjie -- --ignored # real Cangjie SDK + lldb-vscode DAP test
 ```
 
-On Windows, use `cargo test --workspace --locked --no-fail-fast` to test the whole workspace.
+On Windows, run `cargo test --workspace --locked --no-fail-fast`.
 
-The interface is written in Rust. Windows come from winit, and rendering is done on the CPU by [CPUI](https://github.com/DEEIX-AI/cpui)'s renderer, `cpui-render`. On macOS, frames are written directly to an IOSurface.
-
-The workspace is split into crates by responsibility:
+### Workspace Crates
 
 | Crate | Responsibility |
 | --- | --- |
-| `cangie-core` | Text, editing, undo, and diffing, independent of the interface |
-| `cangie-syntax` | Syntax highlighting: language definitions compiled ahead of time into DFA tables |
-| `cangie-editor` | Editor logic: documents, file tree, search, Git, and formatting |
-| `cangie-vim` | Vim mode without the interface: key notation, the command table, parsing, and evaluation |
-| `cangie-backend` | File system access for local paths and for paths on remote hosts |
-| `cangie-server` | The server process that runs on a remote host and serves file operations over SSH |
-| `cangie-watch` | Watches folders on the machine that holds them (WSL distributions, remote hosts) |
+| `cangie-core` | Text buffer, editing, undo, and diffing, independent of UI |
+| `cangie-syntax` | Ahead-of-time compiled DFA syntax highlighting (including `cangjie.syntax`) |
+| `cangie-search` | `.gitignore`-aware project search and file walking |
+| `cangie-lsp` | Language Server Protocol client and server registry (including Cangjie `LSPServer`) |
+| `cangie-dap` | Debug Adapter Protocol client over loopback TCP for `lldb-vscode` |
+| `cangie-editor` | Editor logic: documents, file tree, navigation, Git, and formatters (`cjfmt`, etc.) |
+| `cangie-vim` | Headless Vim engine: key notation, command table, parsing, and evaluation |
+| `cangie-backend` | Unified local and SSH remote filesystem access |
+| `cangie-server` | Remote host server process over SSH |
+| `cangie-watch` | Filesystem watching across local, WSL, and remote hosts |
 | `cangie-preview` | Previews for images, SVG, Markdown, PDF, Word documents, and spreadsheets |
-| `cangie-typeset` | Layout for the Markdown preview |
-| `cangie-pty` | Terminal emulation and the pseudo-terminal helper process |
-| `cangie-config` | Configuration and state files |
-| `cangie-i18n` | Interface strings (Fluent bundles) |
-| `cangie-version` | The product version, read from the `VERSION` file |
-| `cangie-app` | The application: windows, events, and views |
-| `cangie` | The executable's entry point, which only calls into `cangie-app` |
-| `xtask` | Development automation: tests, benchmarks, and packaging |
+| `cangie-typeset` | Markdown preview layout engine |
+| `cangie-pty` | Terminal emulation and pseudo-terminal helper process |
+| `cangie-config` | Configuration, run config detection (`cjpm.toml`, etc.), and persisted state |
+| `cangie-i18n` | Interface localization (Fluent bundles, `en-US` and `zh-CN`) |
+| `cangie-emoji` | Emoji tables and width metadata |
+| `cangie-version` | Product version from `VERSION` |
+| `cangie-app` | Desktop application: windows, events, views, Cangjie tooling, and Debug Panel UI |
+| `cangie` | Executable entry point calling into `cangie-app` |
+| `xtask` | Workspace guardrails, DFA syntax compiler, benchmarks, and packaging |
 
-## Contributing
+## Upstream & Acknowledgments
 
-Contributions are welcome. Please read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before you open a pull request, and open it against the `dev` branch. All contributors sign the [Contributor License Agreement](.github/CLA.md) and follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md). To report a vulnerability, see [SECURITY.md](.github/SECURITY.md).
-
-## Partnership and Sponsorship
-
-To partner with or sponsor Cangie, write to [support@deeix.com](mailto:support@deeix.com).
-
-## Contact
-
-- Website: [cangie.si](https://cangie.si)
-- Email: [support@deeix.com](mailto:support@deeix.com)
-- Telegram: [t.me/deeix_chat](https://t.me/deeix_chat)
-- QQ group: 260867503
-- X: [@DEEIX_AI](https://x.com/DEEIX_AI)
-
-<img src="./.github/assets/qq-group.jpg" alt="QR code for QQ group 260867503" width="200" />
-
-## Links
-
-- [CPUI](https://github.com/DEEIX-AI/cpui)
-- [Rust](https://www.rust-lang.org)
-- [DEEIX AI](https://deeix.com)
-- [LINUX DO](https://linux.do)
+Cangie is built upon [Winc](https://github.com/DEEIX-AI/Winc) and [CPUI](https://github.com/DEEIX-AI/cpui) by [DEEIX AI](https://github.com/DEEIX-AI).
 
 ## License
 
-cangie is licensed under the [GNU General Public License, version 3](LICENSE) or (at your option) any later version. Versions before 0.2.0 were released under the Apache License, Version 2.0. See [NOTICE](NOTICE).
+Cangie is licensed under the [GNU General Public License, version 3](LICENSE) or (at your option) any later version (`GPL-3.0-or-later`). Versions before 0.2.0 were released under the Apache License, Version 2.0. See [NOTICE](NOTICE).
