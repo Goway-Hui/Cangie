@@ -53,7 +53,7 @@ jobs:
   remote-servers:
     name: Remote servers
     needs: prepare
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 30
     env:
       CARGO_INCREMENTAL: 0

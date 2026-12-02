@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15
     # The signing keys are secrets of the release environment: a job gets them only on a v* tag
     # and after a maintainer approves the run. No deployment is recorded.
     environment:

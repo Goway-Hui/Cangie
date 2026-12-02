@@ -21,7 +21,7 @@ struct Temp(PathBuf);
 
 impl Temp {
     fn new(name: &str) -> Temp {
-        let dir = std::env::temp_dir().join(format!("cangie-pty-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cj-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("home")).unwrap();
         // macOS 的临时目录位于 `/var`，该路径是指向 `/private/var` 的符号链接；shell 报告

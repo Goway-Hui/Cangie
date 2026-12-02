@@ -398,6 +398,10 @@ fn run_reader(stream: TcpStream, events: mpsc::Sender<Event>, pending: PendingMa
 mod tests {
     use super::*;
 
+    /// Serializes loopback port-0 tests so macOS does not hand the same recycled ephemeral port
+    /// to two concurrent test adapters.
+    static TEST_LOCK: Mutex<()> = Mutex::new(());
+
     const ADAPTER: &str = r#"
 import json, socket, sys
 port = int(sys.argv[-1])
@@ -415,6 +419,8 @@ def read():
             break
         key, value = line.decode().split(":", 1)
         headers[key.lower()] = value.strip()
+    if "content-length" not in headers:
+        sys.exit(0)
     return json.loads(f.read(int(headers["content-length"])))
 def send(value):
     body = json.dumps(value, separators=(",", ":")).encode()
@@ -445,6 +451,7 @@ while True:
 
     #[test]
     fn speaks_dap_over_loopback_and_handles_breakpoints_and_events() {
+        let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let dir = std::env::temp_dir().join(format!("cangie-dap-fake-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
@@ -522,6 +529,7 @@ while True:
 
     #[test]
     fn connect_retries_on_ephemeral_port_failure() {
+        let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let dir = std::env::temp_dir().join(format!("cangie-dap-retry-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
