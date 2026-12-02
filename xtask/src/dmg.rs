@@ -1,4 +1,4 @@
-//! 打包（`cargo xtask dmg`）：macOS 的 winc.app 和安装用的 dmg，含应用图标、dmg 窗口的背景和布局。
+//! 打包（`cargo xtask dmg`）：macOS 的 cangie.app 和安装用的 dmg，含应用图标、dmg 窗口的背景和布局。
 
 use std::fs::File;
 use std::io::BufWriter;
@@ -14,17 +14,17 @@ mod finder;
 /// 应用的标识。
 ///
 /// 系统按这个标识区分应用（权限、默认打开方式、Launch Services）。
-const BUNDLE_ID: &str = "com.deeix.winc";
+const BUNDLE_ID: &str = "com.deeix.cangie";
 
 /// 应用的显示名：菜单栏、访达、程序坞、「打开方式」和更新窗口里写的名字，也是 dmg 的卷名。
 ///
-/// 应用包（`winc.app`）、可执行文件和命令行命令仍是小写的 `winc`；访达按 `CFBundleDisplayName`
+/// 应用包（`cangie.app`）、可执行文件和命令行命令仍是小写的 `cangie`；访达按 `CFBundleDisplayName`
 /// 显示应用的名字，不显示包名。
-const APP_NAME: &str = "Winc";
+const APP_NAME: &str = "Cangie";
 
-/// 构建 release，组成临时签名（ad-hoc）的 `target/release/bundle/winc.app`，返回路径和版本号。
+/// 构建 release，组成临时签名（ad-hoc）的 `target/release/bundle/cangie.app`，返回路径和版本号。
 ///
-/// 应用包里有主程序、终端的辅助进程 `winc-pty`、`Sparkle.framework` 和图标。`target` 是 Rust 的
+/// 应用包里有主程序、终端的辅助进程 `cangie-pty`、`Sparkle.framework` 和图标。`target` 是 Rust 的
 /// 目标（`aarch64-apple-darwin` 或 `x86_64-apple-darwin`，在 Apple 芯片上交叉编译 Intel 版），
 /// 为 `None` 时构建本机架构。两种架构各出一个安装包、各有自己的 appcast（`SUFeedURL` 由
 /// `sparkle::UpdateConfig::plist_entries` 按架构生成）；分发前由发布者用 Developer ID 重新签名。
@@ -57,16 +57,16 @@ pub fn app(target: Option<&str>, prebuilt: bool) -> Result<(PathBuf, String), St
         |t| root().join("target").join(t).join("release"),
     );
     let bundle = built.join("bundle");
-    let version = winc_version::VERSION;
-    let app = bundle.join("winc.app");
+    let version = cangie_version::VERSION;
+    let app = bundle.join("cangie.app");
     let _ = std::fs::remove_dir_all(&bundle);
     let contents = app.join("Contents");
     std::fs::create_dir_all(contents.join("MacOS")).map_err(io)?;
     std::fs::create_dir_all(contents.join("Resources")).map_err(io)?;
     // 终端模块的辅助进程和主程序放在一起，主程序按自身旁边的位置查找辅助进程。
-    let helper = contents.join("MacOS/winc-pty");
-    std::fs::copy(built.join("winc"), contents.join("MacOS/winc")).map_err(io)?;
-    std::fs::copy(built.join("winc-pty"), &helper).map_err(io)?;
+    let helper = contents.join("MacOS/cangie-pty");
+    std::fs::copy(built.join("cangie"), contents.join("MacOS/cangie")).map_err(io)?;
+    std::fs::copy(built.join("cangie-pty"), &helper).map_err(io)?;
     // 主程序不链接 Sparkle，运行时从 `Contents/Frameworks` 加载；没有更新配置时也带着。
     sparkle::embed(&contents)?;
     let updates = sparkle::UpdateConfig::load();
@@ -116,7 +116,7 @@ pub fn app(target: Option<&str>, prebuilt: bool) -> Result<(PathBuf, String), St
     }
     if !updates.enabled() {
         println!(
-            "没有配置更新通道和公钥（WINC_UPDATE_CHANNELS、WINC_UPDATE_PUBLIC_KEY）：这个应用包不检查更新"
+            "没有配置更新通道和公钥（CANGIE_UPDATE_CHANNELS、CANGIE_UPDATE_PUBLIC_KEY）：这个应用包不检查更新"
         );
     }
     Ok((app, version.to_owned()))
@@ -139,7 +139,7 @@ fn mac_arch(arch: &str) -> &str {
 pub fn app_arch(app: &Path) -> Result<String, String> {
     let output = Command::new("lipo")
         .arg("-archs")
-        .arg(app.join("Contents/MacOS/winc"))
+        .arg(app.join("Contents/MacOS/cangie"))
         .output()
         .map_err(|e| format!("无法运行 lipo：{e}"))?;
     if !output.status.success() {
@@ -165,7 +165,7 @@ const WINDOW: (u32, u32) = (640, 400);
 /// 标题栏的高度（点）。
 ///
 /// 窗口大小记录含标题栏，所以写进去的高度要加上标题栏高度。该值随系统版本变化，
-/// 这里按 winc 支持的系统版本的标准窗口标题栏高度取 28 点。
+/// 这里按 cangie 支持的系统版本的标准窗口标题栏高度取 28 点。
 #[cfg(unix)]
 const TITLE_BAR: u32 = 28;
 /// 背景图的高度（点）：内容区高度加上 80 点余量。各版本系统的标题栏高度不同，
@@ -180,16 +180,16 @@ const ICON_SIZE: f64 = 128.0;
 /// 图标下面名字的字号（点）。
 #[cfg(unix)]
 const TEXT_SIZE: f64 = 12.0;
-/// winc.app 的图标中心（内容区坐标，点）。
+/// cangie.app 的图标中心（内容区坐标，点）。
 ///
 /// 比内容区的正中稍高，连同下面的名字整体在视觉上居中。
 const APP_AT: (u32, u32) = (160, 186);
 /// 「应用程序」替身的图标中心；背景上的箭头画在两个图标正中间。
 const APPLICATIONS_AT: (u32, u32) = (480, 186);
-/// 构建 release 版 `winc.app` 和 `.dmg`，只在 macOS 上可用。
+/// 构建 release 版 `cangie.app` 和 `.dmg`，只在 macOS 上可用。
 ///
 /// 签名是本机临时签名（ad-hoc），没有公证，从网上下载的副本首次打开需要用户放行。`signed` 是
-/// 已经用 Developer ID 签好名的 winc.app：给出时不构建、不重新签名，校验后原样装进 dmg。
+/// 已经用 Developer ID 签好名的 cangie.app：给出时不构建、不重新签名，校验后原样装进 dmg。
 ///
 /// # Errors
 ///
@@ -233,7 +233,7 @@ pub fn dmg(signed: Option<&Path>, output: Option<&Path>) -> Result<(), String> {
         .args(["create", "-quiet", "-fs", "HFS+", "-volname", APP_NAME])
         .args(["-size", &format!("{megabytes}m")])
         .arg(&writable))?;
-    // 挂到自己的目录上，不进 `/Volumes`：不和已经打开的 winc 镜像重名，也不出现在系统的卷列表中。
+    // 挂到自己的目录上，不进 `/Volumes`：不和已经打开的 cangie 镜像重名，也不出现在系统的卷列表中。
     let volume = work.join("volume");
     std::fs::create_dir_all(&volume).map_err(io)?;
     run(Command::new("hdiutil")
@@ -265,14 +265,14 @@ pub fn dmg(signed: Option<&Path>, output: Option<&Path>) -> Result<(), String> {
         .arg(&writable))?;
 
     let image = output.map_or_else(
-        || release.join(format!("winc-{version}-{arch}.dmg")),
+        || release.join(format!("cangie-{version}-{arch}.dmg")),
         Path::to_path_buf,
     );
     if let Some(parent) = image.parent() {
         std::fs::create_dir_all(parent).map_err(io)?;
     }
     let _ = std::fs::remove_file(&image);
-    // LZFSE 压缩：macOS 10.11 起支持（winc 要求 11），比 zlib 解压快、压缩率也更高。
+    // LZFSE 压缩：macOS 10.11 起支持（cangie 要求 11），比 zlib 解压快、压缩率也更高。
     run(Command::new("hdiutil")
         .args(["convert", "-quiet", "-format", "ULFO", "-o"])
         .arg(&image)
@@ -318,7 +318,9 @@ fn fill_volume(volume: &Path, app: &Path, background: &Path, icon: &Path) -> Res
 
     let io = |e: std::io::Error| e.to_string();
     // `ditto` 原样保留签名和扩展属性。
-    run(Command::new("ditto").arg(app).arg(volume.join("winc.app")))?;
+    run(Command::new("ditto")
+        .arg(app)
+        .arg(volume.join("cangie.app")))?;
     std::os::unix::fs::symlink("/Applications", volume.join("Applications")).map_err(io)?;
     let hidden = volume.join(".background");
     std::fs::create_dir(&hidden).map_err(io)?;
@@ -328,10 +330,10 @@ fn fill_volume(volume: &Path, app: &Path, background: &Path, icon: &Path) -> Res
     let volume_icon = volume.join(".VolumeIcon.icns");
     std::fs::copy(icon, &volume_icon).map_err(io)?;
     // 卷根目录的 `.metadata_never_index` 使聚焦（Spotlight）不为挂载后的卷建立索引，卷中的
-    // winc.app 不会经由索引登记为应用，「打开方式」等列表中不出现安装包内的副本。
+    // cangie.app 不会经由索引登记为应用，「打开方式」等列表中不出现安装包内的副本。
     let never_index = volume.join(".metadata_never_index");
     std::fs::write(&never_index, b"").map_err(io)?;
-    // 不给 winc.app 设「隐藏扩展名」：该标志存在包根目录的文件信息里，装到「应用程序」以后
+    // 不给 cangie.app 设「隐藏扩展名」：该标志存在包根目录的文件信息里，装到「应用程序」以后
     // `codesign --verify --strict` 会把这个标志当成多余的附加数据而判定签名无效。
     set_finder_flags(volume, HAS_CUSTOM_ICON)?;
     // 打开「显示隐藏文件」后仍不显示 `.background`、`.VolumeIcon.icns` 和
@@ -390,7 +392,7 @@ fn fill_volume(volume: &Path, app: &Path, background: &Path, icon: &Path) -> Res
         // 用图标视图打开。
         root(b"vstl", Value::Type(*b"icnv")),
         root(b"vSrn", Value::Long(1)),
-        Record::icon_at("winc.app", APP_AT),
+        Record::icon_at("cangie.app", APP_AT),
         Record::icon_at("Applications", APPLICATIONS_AT),
     ])?;
     std::fs::write(volume.join(".DS_Store"), store).map_err(io)?;
@@ -494,7 +496,7 @@ fn dmg_background(work: &Path, output: &Path) -> Result<(), String> {
         y0 = y - 12,
         y1 = y + 12,
     );
-    let picture = winc_preview::svg::load(&svg, None, None)?;
+    let picture = cangie_preview::svg::load(&svg, None, None)?;
     let one = work.join("background.png");
     let two = work.join("background@2x.png");
     write_png(&one, &picture.render(w, h))?;
@@ -521,13 +523,13 @@ fn dmg_background(work: &Path, output: &Path) -> Result<(), String> {
 }
 
 /// 应用图标的源文件，相对 workspace 根目录。
-const ICON_SOURCE: &str = "crates/winc-app/assets/icon.svg";
+const ICON_SOURCE: &str = "crates/cangie-app/assets/icon.svg";
 
 /// 项目文件文档图标的源文件，相对 workspace 根目录：大图，以及边长不超过 40 像素时用的小图
 /// （分界与 Windows 的文档图标相同）。
 const PROJECT_ICON_SOURCES: [&str; 2] = [
-    "crates/winc-app/assets/file-icons/project.svg",
-    "crates/winc-app/assets/file-icons/project-small.svg",
+    "crates/cangie-app/assets/file-icons/project.svg",
+    "crates/cangie-app/assets/file-icons/project-small.svg",
 ];
 
 /// 项目文件文档图标（`.icns`）的文件名（不含扩展名），即 `Info.plist` 中该类型的图标名。
@@ -546,7 +548,7 @@ pub(crate) const ICON_TILE: f32 = 920.0;
 pub(crate) const MACOS_ICON_TILE: f32 = 824.0;
 
 /// `.icns` 的文件名（不含扩展名），也是 `Info.plist` 中 `CFBundleIconFile` 的值。
-const ICON_NAME: &str = "winc";
+const ICON_NAME: &str = "cangie";
 
 /// `iconutil` 要求的图标尺寸：（文件名中的尺寸，倍率）。
 ///
@@ -594,11 +596,11 @@ fn project_icon(work: &Path, output: &Path) -> Result<(), String> {
 }
 
 /// 读取并解析 workspace 根目录下的 SVG 文件 `path`。
-fn load_svg(path: &str) -> Result<winc_preview::image::Picture, String> {
+fn load_svg(path: &str) -> Result<cangie_preview::image::Picture, String> {
     let source = root().join(path);
     let text = std::fs::read_to_string(&source)
         .map_err(|e| format!("读不到 {}：{e}", source.display()))?;
-    winc_preview::svg::load(&text, None, None)
+    cangie_preview::svg::load(&text, None, None)
 }
 
 /// 用 `render` 按 [`ICON_SIZES`] 的各个像素尺寸画出图标，经 `iconutil` 合成 `.icns` 写到
@@ -607,7 +609,7 @@ fn write_icns(
     work: &Path,
     name: &str,
     output: &Path,
-    render: impl Fn(u32) -> winc_preview::image::Pixels,
+    render: impl Fn(u32) -> cangie_preview::image::Pixels,
 ) -> Result<(), String> {
     let io = |e: std::io::Error| e.to_string();
     let iconset = work.join(format!("{name}.iconset"));
@@ -633,9 +635,9 @@ fn write_icns(
 /// 整个图标按 [`MACOS_ICON_TILE`] 与 [`ICON_TILE`] 之比缩小后居中放在透明画布上，底板因此位于
 /// 模板规定的位置。
 pub(crate) fn macos_icon(
-    picture: &winc_preview::image::Picture,
+    picture: &cangie_preview::image::Picture,
     size: u32,
-) -> winc_preview::image::Pixels {
+) -> cangie_preview::image::Pixels {
     let inner = ((size as f32) * MACOS_ICON_TILE / ICON_TILE).round() as u32;
     let art = picture.render(inner, inner);
     let offset = (size - inner) / 2;
@@ -646,7 +648,7 @@ pub(crate) fn macos_icon(
         let at = (y + offset as usize) * row + 4 * offset as usize;
         rgba[at..at + from.len()].copy_from_slice(from);
     }
-    winc_preview::image::Pixels {
+    cangie_preview::image::Pixels {
         width: size,
         height: size,
         rgba,
@@ -654,7 +656,7 @@ pub(crate) fn macos_icon(
 }
 
 /// 把 RGBA 像素（未预乘）写成 PNG。
-fn write_png(path: &Path, pixels: &winc_preview::image::Pixels) -> Result<(), String> {
+fn write_png(path: &Path, pixels: &cangie_preview::image::Pixels) -> Result<(), String> {
     let file = File::create(path).map_err(|e| format!("{}：{e}", path.display()))?;
     let mut encoder = png::Encoder::new(BufWriter::new(file), pixels.width, pixels.height);
     encoder.set_color(png::ColorType::Rgba);
@@ -666,11 +668,11 @@ fn write_png(path: &Path, pixels: &winc_preview::image::Pixels) -> Result<(), St
 }
 
 /// 访达「服务」菜单中的服务名，也是 `ServicesMenu.strings` 中各语言译文的键。
-const SERVICE_TITLE: &str = "Open in Winc";
+const SERVICE_TITLE: &str = "Open in Cangie";
 
 /// 写入各语言的服务名（`<语言>.lproj/ServicesMenu.strings`），系统按用户的首选语言显示。
 fn write_services_menu(resources: &Path) -> Result<(), String> {
-    for (language, title) in [("en", SERVICE_TITLE), ("zh-Hans", "在 Winc 中打开")] {
+    for (language, title) in [("en", SERVICE_TITLE), ("zh-Hans", "在 Cangie 中打开")] {
         let dir = resources.join(format!("{language}.lproj"));
         std::fs::create_dir_all(&dir).map_err(|e| format!("{}：{e}", dir.display()))?;
         let file = dir.join("ServicesMenu.strings");
@@ -881,15 +883,15 @@ const TEXT_EXTENSIONS: &[&str] = &[
     "zsh",
 ];
 
-/// Winc 的项目文件（`.winc-project`）的系统类型，由本应用声明（见 [`exported_types`]）。
-const PROJECT_TYPE: &str = "com.deeix.winc.project";
+/// Cangie 的项目文件（`.winc-project`）的系统类型，由本应用声明（见 [`exported_types`]）。
+const PROJECT_TYPE: &str = "com.deeix.cangie.project";
 
-/// 生成 `UTExportedTypeDeclarations` 的各项：Winc 的项目文件，遵从 `public.json`。
+/// 生成 `UTExportedTypeDeclarations` 的各项：Cangie 的项目文件，遵从 `public.json`。
 fn exported_types() -> String {
     format!(
         "\t\t<dict>\n\
          \t\t\t<key>UTTypeIdentifier</key>\n\t\t\t<string>{PROJECT_TYPE}</string>\n\
-         \t\t\t<key>UTTypeDescription</key>\n\t\t\t<string>Winc Project</string>\n\
+         \t\t\t<key>UTTypeDescription</key>\n\t\t\t<string>Cangie Project</string>\n\
          \t\t\t<key>UTTypeIconFile</key>\n\t\t\t<string>{PROJECT_ICON}</string>\n\
          \t\t\t<key>UTTypeConformsTo</key>\n\t\t\t<array>\n\
          \t\t\t\t<string>public.json</string>\n\t\t\t</array>\n\
@@ -903,9 +905,9 @@ fn exported_types() -> String {
 
 /// 生成 `CFBundleDocumentTypes` 的各项，访达的「打开方式」只列出声明了具体类型的应用。
 ///
-/// 文本按系统类型和扩展名各声明一次（系统不认识的扩展名没有类型），另有 Winc 能预览的
+/// 文本按系统类型和扩展名各声明一次（系统不认识的扩展名没有类型），另有 Cangie 能预览的
 /// PDF、EPUB。任意文件（`public.data`）只为能拖到程序坞的图标上。按扩展名的一项等级是
-/// `Default`，Winc 的项目文件是 `Owner`，其余是 `Alternate`。
+/// `Default`，Cangie 的项目文件是 `Owner`，其余是 `Alternate`。
 fn document_types() -> String {
     let text = ["public.plain-text", "public.text"];
     let documents = ["com.adobe.pdf", "org.idpf.epub-container"];
@@ -922,7 +924,8 @@ fn document_types() -> String {
         document_type("Document", "Viewer", "Alternate", types, &documents),
         document_type("Document", "Editor", "Alternate", types, &["public.data"]),
         document_type("Folder", "Editor", "Alternate", types, &["public.folder"]),
-        document_type("Winc Project", "Editor", "Owner", types, &[PROJECT_TYPE]).icon(PROJECT_ICON),
+        document_type("Cangie Project", "Editor", "Owner", types, &[PROJECT_TYPE])
+            .icon(PROJECT_ICON),
     ]
     .iter()
     .map(DocumentType::plist)
@@ -988,8 +991,8 @@ fn document_type<'a>(
 
 /// 生成 `Info.plist`；`arch` 是应用的架构（`arm64` 或 `x86_64`），决定请求哪一份 appcast。
 ///
-/// `CFBundleDocumentTypes` 见 [`document_types`]；`CFBundleURLTypes` 声明 `winc://` 链接。
-/// `NSServices` 声明一项服务「在 Winc 中打开」（见 [`SERVICE_TITLE`]），只针对文本文件
+/// `CFBundleDocumentTypes` 见 [`document_types`]；`CFBundleURLTypes` 声明 `cangie://` 链接。
+/// `NSServices` 声明一项服务「在 Cangie 中打开」（见 [`SERVICE_TITLE`]），只针对文本文件
 /// （`public.text`）和文件夹，由应用委托处理，声明了 `NSRequiredContext`，安装后即启用；不安装
 /// 扩展，也不修改任何文件类型的默认打开方式。
 fn info_plist(version: &str, updates: &sparkle::UpdateConfig, arch: &str) -> String {
@@ -1014,7 +1017,7 @@ fn info_plist(version: &str, updates: &sparkle::UpdateConfig, arch: &str) -> Str
 			<string>{BUNDLE_ID}</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>winc</string>
+				<string>cangie</string>
 			</array>
 		</dict>
 	</array>
@@ -1042,7 +1045,7 @@ fn info_plist(version: &str, updates: &sparkle::UpdateConfig, arch: &str) -> Str
 	<key>CFBundleDisplayName</key>
 	<string>{APP_NAME}</string>
 	<key>CFBundleExecutable</key>
-	<string>winc</string>
+	<string>cangie</string>
 	<key>CFBundleIconFile</key>
 	<string>{ICON_NAME}</string>
 	<key>CFBundleIdentifier</key>

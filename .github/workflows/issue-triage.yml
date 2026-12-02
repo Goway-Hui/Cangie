@@ -43,7 +43,7 @@ concurrency:
 jobs:
   triage:
     runs-on: ubuntu-24.04
-    if: github.repository == 'DEEIX-AI/Winc' && !github.event.issue.pull_request
+    if: github.repository == 'DEEIX-AI/Cangie' && !github.event.issue.pull_request
     steps:
       - uses: actions/github-script@v9
         with:

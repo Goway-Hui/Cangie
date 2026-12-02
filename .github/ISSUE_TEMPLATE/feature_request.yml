@@ -1,5 +1,5 @@
 name: Feature request
-description: Propose a product or technical improvement for winc.
+description: Propose a product or technical improvement for cangie.
 title: "[Feature]: "
 type: Feature
 body:
@@ -7,7 +7,7 @@ body:
     id: area
     attributes:
       label: Area
-      description: The part of winc this proposal affects.
+      description: The part of cangie this proposal affects.
       options:
         - Editor
         - Vim mode
@@ -47,7 +47,7 @@ body:
     attributes:
       label: Version
       description: >-
-        The version you use, shown in Settings → About or by running `winc --version`, so the
+        The version you use, shown in Settings → About or by running `cangie --version`, so the
         request can be checked against what it already does.
       placeholder: "0.1.970"
     validations:

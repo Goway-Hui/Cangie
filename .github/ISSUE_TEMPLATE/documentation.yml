@@ -8,7 +8,7 @@ body:
     attributes:
       label: Location
       description: >-
-        Link to the page or file (README, winc.si, release notes), or name the screen where the
+        Link to the page or file (README, cangie.si, release notes), or name the screen where the
         text appears.
       placeholder: "README.md#building-from-source, Settings → Editor, Release Notes 0.1.970"
     validations:
@@ -18,7 +18,7 @@ body:
     attributes:
       label: Version
       description: >-
-        The version you use, shown in Settings → About or by running `winc --version`, so the text
+        The version you use, shown in Settings → About or by running `cangie --version`, so the text
         can be checked against that version.
       placeholder: "0.1.970"
     validations:

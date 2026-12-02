@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./crates/winc-app/assets/icon.svg" alt="winc" width="128" />
+  <img src="./crates/cangie-app/assets/icon.svg" alt="cangie" width="128" />
 </p>
 
-<h1 align="center">Winc</h1>
+<h1 align="center">Cangie</h1>
 
 <p align="center">
   更轻、更快、更顺手的桌面编辑器。
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://winc.si"><img alt="Website" src="https://img.shields.io/badge/Website-winc.si-black" /></a>
+  <a href="https://cangie.si"><img alt="Website" src="https://img.shields.io/badge/Website-cangie.si-black" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" /></a>
   <a href="https://github.com/DEEIX-AI/cpui"><img alt="Built with CPUI" src="https://img.shields.io/badge/Built%20with-CPUI-6e40c9" /></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-b7410e" />
@@ -21,16 +21,16 @@
 </p>
 
 <p align="center">
-  <a href="https://winc.si/zh-cn/downloads"><img alt="下载 Winc" src="./.github/assets/download-zh.svg" /></a>
+  <a href="https://cangie.si/zh-cn/downloads"><img alt="下载 Cangie" src="./.github/assets/download-zh.svg" /></a>
 </p>
 
 ## 概述
 
-winc 是以 Rust 和自研界面库 [CPUI](https://github.com/DEEIX-AI/cpui) 构建的桌面编辑器：约 0.1 秒启动，打开大文件也保持轻量，每一次输入和滚动都即时响应。
+cangie 是以 Rust 和自研界面库 [CPUI](https://github.com/DEEIX-AI/cpui) 构建的桌面编辑器：约 0.1 秒启动，打开大文件也保持轻量，每一次输入和滚动都即时响应。
 
-Winc 读作 /wɪŋk/，同 wink（眨眼）。
+Cangie 读作 /wɪŋk/，同 wink（眨眼）。
 
-一次眨眼约 100–400 毫秒，Winc 从冷启动到首帧显示只需 95 毫秒：眨眼之间，工作区已经就绪。
+一次眨眼约 100–400 毫秒，Cangie 从冷启动到首帧显示只需 95 毫秒：眨眼之间，工作区已经就绪。
 
 | 指标 | 结果 |
 | --- | --- |
@@ -52,7 +52,7 @@ Winc 读作 /wɪŋk/，同 wink（眨眼）。
 | 预览 | Markdown（含公式和 Mermaid 图）、图片、SVG、PDF 和 LaTeX（macOS 和 Windows）、Word 文档、表格，随时切回源代码 |
 | Git | 并排差异（词级高亮）、在一个标签页中查看全部未提交的更改、按块暂存、按行勾选提交、推送、提交图、逐行追溯 |
 | 项目 | 文件树、快速打开、遵循 `.gitignore` 的项目搜索，可在侧栏或对话框中使用，结果以列表或树形显示 |
-| 终端 | 内置终端，支持拆分窗格和标签页组，自动加载项目内的 Python 虚拟环境；在 `.winc/run.json` 中保存运行配置，或在终端中直接运行当前的 Python、shell 脚本 |
+| 终端 | 内置终端，支持拆分窗格和标签页组，自动加载项目内的 Python 虚拟环境；在 `.cangie/run.json` 中保存运行配置，或在终端中直接运行当前的 Python、shell 脚本 |
 | 远程 | 实验性的 SSH 远程：在 Linux、macOS 和 Windows 主机的目录中编辑、搜索、格式化、使用 Git 和终端；Windows 上可打开 WSL 发行版中的目录 |
 | 界面 | 十六套内置的浅色和深色主题，支持用 JSON 文件自定义主题，完整的英文和简体中文界面 |
 | 模块 | Git、终端和 SSH 远程均可单独关闭；首次启动时在开始页设置外观、主题、语言和模块 |
@@ -70,41 +70,41 @@ Winc 读作 /wɪŋk/，同 wink（眨眼）。
 | Linux | x86_64 或 ARM64，glibc 2.28 及以上，X11 或 Wayland | AppImage、deb、rpm、Arch 软件源 |
 | Windows | Windows 10 1809 及以上，x86_64 或 ARM64 | NSIS、MSI、便携 ZIP、winget、Scoop |
 
-可从 [winc.si](https://winc.si/zh-cn/downloads) 下载，所有版本见 [GitHub Releases](https://github.com/DEEIX-AI/Winc/releases)。winc 主要在 macOS 上开发和测试。
+可从 [cangie.si](https://cangie.si/zh-cn/downloads) 下载，所有版本见 [GitHub Releases](https://github.com/DEEIX-AI/Cangie/releases)。cangie 主要在 macOS 上开发和测试。
 
-Windows 上也可以通过 winget 或 Scoop 安装。winget 安装的版本在应用内更新，Scoop 安装的版本用 `scoop update winc` 更新。
+Windows 上也可以通过 winget 或 Scoop 安装。winget 安装的版本在应用内更新，Scoop 安装的版本用 `scoop update cangie` 更新。
 
 ```powershell
-winget install DEEIX-AI.Winc
-scoop bucket add extras; scoop install extras/winc
+winget install DEEIX-AI.Cangie
+scoop bucket add extras; scoop install extras/cangie
 ```
 
-在 Arch Linux 及 CachyOS、Omarchy 等基于 Arch 的发行版（x86_64）上，可从官方软件源安装 winc，之后随 `sudo pacman -Syu` 更新。
+在 Arch Linux 及 CachyOS、Omarchy 等基于 Arch 的发行版（x86_64）上，可从官方软件源安装 cangie，之后随 `sudo pacman -Syu` 更新。
 
 ```bash
-sudo pacman -S winc
+sudo pacman -S cangie
 ```
 
-也可以改用 winc 的签名软件源。以下命令添加该软件源并排在其他软件源之前，使 pacman 从中安装和更新 winc；已添加过的再运行一次即可调整顺序。
+也可以改用 cangie 的签名软件源。以下命令添加该软件源并排在其他软件源之前，使 pacman 从中安装和更新 cangie；已添加过的再运行一次即可调整顺序。
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fLO https://winc.si/releases/arch/install-arch.sh && sudo bash install-arch.sh
+curl --proto '=https' --tlsv1.2 -fLO https://cangie.si/releases/arch/install-arch.sh && sudo bash install-arch.sh
 ```
 
-便携 ZIP 把设置和状态保存在 `winc.exe` 旁边的 `data` 目录中，没有该目录时保存在用户目录中。
+便携 ZIP 把设置和状态保存在 `cangie.exe` 旁边的 `data` 目录中，没有该目录时保存在用户目录中。
 
 ## 命令行
 
 ```bash
-winc .                  # 打开当前目录
-winc file.rs:12:5       # 打开文件并跳到指定的行和列
-winc --wait file        # 等标签页关闭后再退出，例如作为 Git 的编辑器
-cargo build 2>&1 | winc -   # 读取标准输入
+cangie .                  # 打开当前目录
+cangie file.rs:12:5       # 打开文件并跳到指定的行和列
+cangie --wait file        # 等标签页关闭后再退出，例如作为 Git 的编辑器
+cargo build 2>&1 | cangie -   # 读取标准输入
 ```
 
-Windows 安装包、winget、Scoop，以及 deb、rpm 和 Arch 包会把 `winc` 加入 `PATH`，便携 ZIP 不会。macOS 上在菜单栏选择「Winc → 安装 winc 命令…」，或在命令面板中运行「Shell 命令：安装 winc 命令」；AppImage 请使用命令面板。
+Windows 安装包、winget、Scoop，以及 deb、rpm 和 Arch 包会把 `cangie` 加入 `PATH`，便携 ZIP 不会。macOS 上在菜单栏选择「Cangie → 安装 cangie 命令…」，或在命令面板中运行「Shell 命令：安装 cangie 命令」；AppImage 请使用命令面板。
 
-macOS 上的应用由系统启动，不继承 shell 的环境变量；需要保留时使用 `winc --new-instance`。
+macOS 上的应用由系统启动，不继承 shell 的环境变量；需要保留时使用 `cangie --new-instance`。
 
 ## 从源代码构建
 
@@ -135,21 +135,21 @@ cargo xtask bench                   # 测启动、内存、滚动，对照性能
 
 | crate | 职责 |
 | --- | --- |
-| `winc-core` | 文本、编辑、撤销、差异等与界面无关的基础 |
-| `winc-syntax` | 语法高亮：语言定义在构建前编译成 DFA 查找表 |
-| `winc-editor` | 文档、文件树、查找、Git、格式化等编辑器逻辑 |
-| `winc-vim` | Vim 模式的无界面部分：按键记法、命令表、命令的解析与求值 |
-| `winc-backend` | 文件系统的访问入口，区分本机路径与远端主机上的路径 |
-| `winc-server` | 运行在远端主机上的服务进程，经 SSH 为本机执行文件操作 |
-| `winc-watch` | 在文件所在的机器上监视目录（WSL 发行版内、远端主机上） |
-| `winc-preview` | 图片、SVG、Markdown、PDF、Word 文档、表格预览 |
-| `winc-typeset` | Markdown 预览的排版 |
-| `winc-pty` | 终端仿真和伪终端的辅助进程 |
-| `winc-config` | 配置和状态文件 |
-| `winc-i18n` | 界面文案（Fluent 语言包） |
-| `winc-version` | 产品版本号，取自 `VERSION` 文件 |
-| `winc-app` | 应用本体：窗口、事件、各个界面 |
-| `winc` | 可执行文件的入口，只调用 `winc-app` |
+| `cangie-core` | 文本、编辑、撤销、差异等与界面无关的基础 |
+| `cangie-syntax` | 语法高亮：语言定义在构建前编译成 DFA 查找表 |
+| `cangie-editor` | 文档、文件树、查找、Git、格式化等编辑器逻辑 |
+| `cangie-vim` | Vim 模式的无界面部分：按键记法、命令表、命令的解析与求值 |
+| `cangie-backend` | 文件系统的访问入口，区分本机路径与远端主机上的路径 |
+| `cangie-server` | 运行在远端主机上的服务进程，经 SSH 为本机执行文件操作 |
+| `cangie-watch` | 在文件所在的机器上监视目录（WSL 发行版内、远端主机上） |
+| `cangie-preview` | 图片、SVG、Markdown、PDF、Word 文档、表格预览 |
+| `cangie-typeset` | Markdown 预览的排版 |
+| `cangie-pty` | 终端仿真和伪终端的辅助进程 |
+| `cangie-config` | 配置和状态文件 |
+| `cangie-i18n` | 界面文案（Fluent 语言包） |
+| `cangie-version` | 产品版本号，取自 `VERSION` 文件 |
+| `cangie-app` | 应用本体：窗口、事件、各个界面 |
+| `cangie` | 可执行文件的入口，只调用 `cangie-app` |
 | `xtask` | 开发自动化：测试、基准、打包 |
 
 ## 参与贡献
@@ -158,11 +158,11 @@ cargo xtask bench                   # 测启动、内存、滚动，对照性能
 
 ## 合作与赞助
 
-如果你希望与 Winc 合作或赞助 Winc，欢迎写信至 [support@deeix.com](mailto:support@deeix.com)。
+如果你希望与 Cangie 合作或赞助 Cangie，欢迎写信至 [support@deeix.com](mailto:support@deeix.com)。
 
 ## 联系我们
 
-- 网站：[winc.si](https://winc.si)
+- 网站：[cangie.si](https://cangie.si)
 - 邮箱：[support@deeix.com](mailto:support@deeix.com)
 - Telegram：[t.me/deeix_chat](https://t.me/deeix_chat)
 - QQ 群：260867503
@@ -179,4 +179,4 @@ cargo xtask bench                   # 测启动、内存、滚动，对照性能
 
 ## 许可证
 
-winc 以 [GNU General Public License v3.0 or later](LICENSE)（GPL-3.0-or-later）授权；0.2.0 之前的版本以 Apache License 2.0 授权。另见 [NOTICE](NOTICE)。
+cangie 以 [GNU General Public License v3.0 or later](LICENSE)（GPL-3.0-or-later）授权；0.2.0 之前的版本以 Apache License 2.0 授权。另见 [NOTICE](NOTICE)。

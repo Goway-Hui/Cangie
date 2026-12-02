@@ -135,7 +135,7 @@
     {
       "name": "area: cli",
       "color": "d4c5f9",
-      "description": "The winc command and its options",
+      "description": "The cangie command and its options",
       "field": [
         "Area"
       ],

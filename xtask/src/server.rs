@@ -1,4 +1,4 @@
-//! 构建随安装包发布的远端服务进程（`winc-server`）。
+//! 构建随安装包发布的远端服务进程（`cangie-server`）。
 //!
 //! 服务进程与安装包所在的系统无关：每个安装包都带上各个系统的程序，连接时按远端主机的系统上传
 //! 对应的一个。Linux 的目标静态链接 musl，不依赖远端的系统库；没有 C 代码，用 Rust 自带的链接器
@@ -17,12 +17,12 @@ use crate::{root, run};
 /// 主机上是 `Windows-` 加上架构（`x86_64`、`aarch64`），与 `uname` 无关。文件名不带 `.exe`：
 /// 上传到 Windows 主机时才加上。
 pub const PROGRAMS: [(&str, &str); 6] = [
-    ("x86_64-unknown-linux-musl", "winc-server-Linux-x86_64"),
-    ("aarch64-unknown-linux-musl", "winc-server-Linux-aarch64"),
-    ("aarch64-apple-darwin", "winc-server-Darwin-arm64"),
-    ("x86_64-apple-darwin", "winc-server-Darwin-x86_64"),
-    ("x86_64-pc-windows-msvc", "winc-server-Windows-x86_64"),
-    ("aarch64-pc-windows-msvc", "winc-server-Windows-aarch64"),
+    ("x86_64-unknown-linux-musl", "cangie-server-Linux-x86_64"),
+    ("aarch64-unknown-linux-musl", "cangie-server-Linux-aarch64"),
+    ("aarch64-apple-darwin", "cangie-server-Darwin-arm64"),
+    ("x86_64-apple-darwin", "cangie-server-Darwin-x86_64"),
+    ("x86_64-pc-windows-msvc", "cangie-server-Windows-x86_64"),
+    ("aarch64-pc-windows-msvc", "cangie-server-Windows-aarch64"),
 ];
 
 /// 构建好的程序所在的目录，打包脚本从这里取用。
@@ -90,7 +90,7 @@ pub fn build(only: &[String]) -> Result<PathBuf, String> {
         run(Command::new("rustup").args(["target", "add", target]))?;
         let mut command = Command::new(env!("CARGO"));
         command
-            .args(["build", "--release", "--locked", "-p", "winc-server"])
+            .args(["build", "--release", "--locked", "-p", "cangie-server"])
             .args(["--target", target])
             .current_dir(root());
         if static_musl(target) {
@@ -98,8 +98,8 @@ pub fn build(only: &[String]) -> Result<PathBuf, String> {
         }
         run(&mut command)?;
         let file = match needs_windows(target) {
-            true => "winc-server.exe",
-            false => "winc-server",
+            true => "cangie-server.exe",
+            false => "cangie-server",
         };
         let program = root()
             .join("target")
@@ -150,20 +150,23 @@ mod tests {
         };
         assert_eq!(
             chosen(&["darwin"]),
-            ["winc-server-Darwin-arm64", "winc-server-Darwin-x86_64"]
+            ["cangie-server-Darwin-arm64", "cangie-server-Darwin-x86_64"]
         );
         assert_eq!(
             chosen(&["aarch64", "MUSL"]),
             [
-                "winc-server-Linux-x86_64",
-                "winc-server-Linux-aarch64",
-                "winc-server-Darwin-arm64",
-                "winc-server-Windows-aarch64"
+                "cangie-server-Linux-x86_64",
+                "cangie-server-Linux-aarch64",
+                "cangie-server-Darwin-arm64",
+                "cangie-server-Windows-aarch64"
             ]
         );
         assert_eq!(
             chosen(&["windows"]),
-            ["winc-server-Windows-x86_64", "winc-server-Windows-aarch64"]
+            [
+                "cangie-server-Windows-x86_64",
+                "cangie-server-Windows-aarch64"
+            ]
         );
         assert!(chosen(&["nowhere"]).is_empty());
         assert_eq!(chosen(&[]).len(), PROGRAMS.len());

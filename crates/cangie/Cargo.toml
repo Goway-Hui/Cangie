@@ -1,0 +1,15 @@
+[package]
+name = "cangie"
+description = "cangie 可执行文件的入口，程序的实现在 cangie-app 中。"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+cangie-app.workspace = true
+
+[lints]
+workspace = true

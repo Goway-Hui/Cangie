@@ -1,4 +1,4 @@
-//! `cargo xtask syntax`：编译 `crates/winc-syntax/languages/` 中的语言定义。
+//! `cargo xtask syntax`：编译 `crates/cangie-syntax/languages/` 中的语言定义。
 //!
 //! 写出 `src/dfa/rules.bin`（规则数据）与 `src/lang/generated.rs`（各语言的文件类型与编辑元数据）。
 //! `--check` 只检查定义能否编译、生成的文件是否最新；`--bless` 之后重写各语言的高亮快照。
@@ -17,7 +17,7 @@ const MAX_BLOB_BYTES: usize = 800 * 1024;
 
 /// 语言定义所在的目录。
 pub fn languages_dir() -> PathBuf {
-    crate::root().join("crates/winc-syntax/languages")
+    crate::root().join("crates/cangie-syntax/languages")
 }
 
 /// 定义与共用片段。
@@ -329,8 +329,8 @@ pub fn run(args: &[String]) -> Result<bool, String> {
     );
     if bless {
         let status = Command::new(env!("CARGO"))
-            .args(["test", "-p", "winc-syntax", "--lib", "dfa::tests"])
-            .env("WINC_SYNTAX_BLESS", "1")
+            .args(["test", "-p", "cangie-syntax", "--lib", "dfa::tests"])
+            .env("CANGIE_SYNTAX_BLESS", "1")
             .status()
             .map_err(|e| e.to_string())?;
         return Ok(status.success());

@@ -401,6 +401,235 @@ dependencies = [
 ]
 
 [[package]]
+name = "cangie"
+version = "0.0.0"
+dependencies = [
+ "cangie-app",
+]
+
+[[package]]
+name = "cangie-app"
+version = "0.0.0"
+dependencies = [
+ "arboard",
+ "block2 0.6.2",
+ "cangie-backend",
+ "cangie-config",
+ "cangie-core",
+ "cangie-editor",
+ "cangie-emoji",
+ "cangie-i18n",
+ "cangie-lsp",
+ "cangie-preview",
+ "cangie-pty",
+ "cangie-search",
+ "cangie-syntax",
+ "cangie-typeset",
+ "cangie-version",
+ "cangie-vim",
+ "cpui-icons",
+ "cpui-render",
+ "ed25519-dalek",
+ "libc",
+ "notify",
+ "objc2 0.6.5",
+ "objc2-core-foundation",
+ "rfd",
+ "ropey",
+ "roxmltree",
+ "security-framework",
+ "sha2",
+ "unicode-segmentation",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "windows",
+ "windows-core",
+ "windows-sys 0.59.0",
+ "winit",
+ "x11-dl",
+ "zbus",
+]
+
+[[package]]
+name = "cangie-backend"
+version = "0.0.0"
+dependencies = [
+ "libc",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "cangie-config"
+version = "0.0.0"
+dependencies = [
+ "cangie-backend",
+ "cangie-i18n",
+ "cangie-syntax",
+]
+
+[[package]]
+name = "cangie-core"
+version = "0.0.0"
+dependencies = [
+ "cangie-emoji",
+ "ropey",
+ "unicode-segmentation",
+ "unicode-width",
+]
+
+[[package]]
+name = "cangie-editor"
+version = "0.0.0"
+dependencies = [
+ "cangie-backend",
+ "cangie-config",
+ "cangie-core",
+ "cangie-i18n",
+ "cangie-lsp",
+ "cangie-preview",
+ "cangie-search",
+ "cangie-syntax",
+ "chardetng",
+ "encoding_rs",
+ "fancy-regex",
+ "ignore",
+ "libc",
+ "memchr",
+ "notify",
+ "png",
+ "regex",
+ "ropey",
+]
+
+[[package]]
+name = "cangie-emoji"
+version = "0.0.0"
+
+[[package]]
+name = "cangie-i18n"
+version = "0.0.0"
+dependencies = [
+ "fluent-bundle",
+ "fluent-syntax",
+ "sys-locale",
+ "unic-langid",
+]
+
+[[package]]
+name = "cangie-lsp"
+version = "0.0.0"
+dependencies = [
+ "globset",
+ "libc",
+ "notify",
+ "ropey",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "cangie-preview"
+version = "0.0.0"
+dependencies = [
+ "cangie-backend",
+ "cangie-i18n",
+ "gif",
+ "image-webp",
+ "memchr",
+ "miniz_oxide 0.8.9",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "png",
+ "pulldown-cmark",
+ "roxmltree",
+ "windows",
+ "zeno",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "cangie-pty"
+version = "0.0.0"
+dependencies = [
+ "cangie-emoji",
+ "cangie-version",
+ "libc",
+ "unicode-width",
+ "vte",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "cangie-search"
+version = "0.0.0"
+dependencies = [
+ "cangie-backend",
+ "cangie-core",
+ "chardetng",
+ "encoding_rs",
+ "fancy-regex",
+ "ignore",
+ "memchr",
+ "regex",
+]
+
+[[package]]
+name = "cangie-server"
+version = "0.0.0"
+dependencies = [
+ "cangie-backend",
+ "cangie-search",
+ "cangie-watch",
+]
+
+[[package]]
+name = "cangie-syntax"
+version = "0.0.0"
+dependencies = [
+ "cangie-core",
+ "memchr",
+ "miniz_oxide 0.9.1",
+ "regex-automata",
+ "ropey",
+]
+
+[[package]]
+name = "cangie-typeset"
+version = "0.0.0"
+dependencies = [
+ "cangie-core",
+ "cangie-emoji",
+ "cangie-i18n",
+ "cangie-preview",
+ "cangie-syntax",
+ "cpui-render",
+ "icu_segmenter",
+]
+
+[[package]]
+name = "cangie-version"
+version = "0.0.0"
+
+[[package]]
+name = "cangie-vim"
+version = "0.0.0"
+dependencies = [
+ "cangie-core",
+ "fancy-regex",
+ "regex",
+ "ropey",
+]
+
+[[package]]
+name = "cangie-watch"
+version = "0.0.0"
+dependencies = [
+ "cangie-backend",
+ "cangie-config",
+ "notify",
+]
+
+[[package]]
 name = "cc"
 version = "1.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3327,235 +3556,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "winc"
-version = "0.0.0"
-dependencies = [
- "winc-app",
-]
-
-[[package]]
-name = "winc-app"
-version = "0.0.0"
-dependencies = [
- "arboard",
- "block2 0.6.2",
- "cpui-icons",
- "cpui-render",
- "ed25519-dalek",
- "libc",
- "notify",
- "objc2 0.6.5",
- "objc2-core-foundation",
- "rfd",
- "ropey",
- "roxmltree",
- "security-framework",
- "sha2",
- "unicode-segmentation",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "winc-backend",
- "winc-config",
- "winc-core",
- "winc-editor",
- "winc-emoji",
- "winc-i18n",
- "winc-lsp",
- "winc-preview",
- "winc-pty",
- "winc-search",
- "winc-syntax",
- "winc-typeset",
- "winc-version",
- "winc-vim",
- "windows",
- "windows-core",
- "windows-sys 0.59.0",
- "winit",
- "x11-dl",
- "zbus",
-]
-
-[[package]]
-name = "winc-backend"
-version = "0.0.0"
-dependencies = [
- "libc",
- "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "winc-config"
-version = "0.0.0"
-dependencies = [
- "winc-backend",
- "winc-i18n",
- "winc-syntax",
-]
-
-[[package]]
-name = "winc-core"
-version = "0.0.0"
-dependencies = [
- "ropey",
- "unicode-segmentation",
- "unicode-width",
- "winc-emoji",
-]
-
-[[package]]
-name = "winc-editor"
-version = "0.0.0"
-dependencies = [
- "chardetng",
- "encoding_rs",
- "fancy-regex",
- "ignore",
- "libc",
- "memchr",
- "notify",
- "png",
- "regex",
- "ropey",
- "winc-backend",
- "winc-config",
- "winc-core",
- "winc-i18n",
- "winc-lsp",
- "winc-preview",
- "winc-search",
- "winc-syntax",
-]
-
-[[package]]
-name = "winc-emoji"
-version = "0.0.0"
-
-[[package]]
-name = "winc-i18n"
-version = "0.0.0"
-dependencies = [
- "fluent-bundle",
- "fluent-syntax",
- "sys-locale",
- "unic-langid",
-]
-
-[[package]]
-name = "winc-lsp"
-version = "0.0.0"
-dependencies = [
- "globset",
- "libc",
- "notify",
- "ropey",
- "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "winc-preview"
-version = "0.0.0"
-dependencies = [
- "gif",
- "image-webp",
- "memchr",
- "miniz_oxide 0.8.9",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "png",
- "pulldown-cmark",
- "roxmltree",
- "winc-backend",
- "winc-i18n",
- "windows",
- "zeno",
- "zune-jpeg",
-]
-
-[[package]]
-name = "winc-pty"
-version = "0.0.0"
-dependencies = [
- "libc",
- "unicode-width",
- "vte",
- "winc-emoji",
- "winc-version",
- "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "winc-search"
-version = "0.0.0"
-dependencies = [
- "chardetng",
- "encoding_rs",
- "fancy-regex",
- "ignore",
- "memchr",
- "regex",
- "winc-backend",
- "winc-core",
-]
-
-[[package]]
-name = "winc-server"
-version = "0.0.0"
-dependencies = [
- "winc-backend",
- "winc-search",
- "winc-watch",
-]
-
-[[package]]
-name = "winc-syntax"
-version = "0.0.0"
-dependencies = [
- "memchr",
- "miniz_oxide 0.9.1",
- "regex-automata",
- "ropey",
- "winc-core",
-]
-
-[[package]]
-name = "winc-typeset"
-version = "0.0.0"
-dependencies = [
- "cpui-render",
- "icu_segmenter",
- "winc-core",
- "winc-emoji",
- "winc-i18n",
- "winc-preview",
- "winc-syntax",
-]
-
-[[package]]
-name = "winc-version"
-version = "0.0.0"
-
-[[package]]
-name = "winc-vim"
-version = "0.0.0"
-dependencies = [
- "fancy-regex",
- "regex",
- "ropey",
- "winc-core",
-]
-
-[[package]]
-name = "winc-watch"
-version = "0.0.0"
-dependencies = [
- "notify",
- "winc-backend",
- "winc-config",
-]
-
-[[package]]
 name = "windows"
 version = "0.62.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3982,14 +3982,14 @@ checksum = "b9cc00251562a284751c9973bace760d86c0276c471b4be569fe6b068ee97a56"
 name = "xtask"
 version = "0.0.0"
 dependencies = [
+ "cangie-config",
+ "cangie-preview",
+ "cangie-syntax",
+ "cangie-version",
+ "cangie-vim",
  "miniz_oxide 0.9.1",
  "png",
  "regex-automata",
- "winc-config",
- "winc-preview",
- "winc-syntax",
- "winc-version",
- "winc-vim",
 ]
 
 [[package]]

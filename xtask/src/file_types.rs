@@ -114,7 +114,7 @@ fn the_linux_desktop_entry_declares_types_outside_plain_text() {
         .find_map(|line| line.strip_prefix("MimeType="))
         .unwrap();
     assert!(mime.ends_with(';'));
-    // `application/json` 不是 `text/plain` 的子类型，要单独声明；PDF、EPUB 是 Winc 能预览的文档。
+    // `application/json` 不是 `text/plain` 的子类型，要单独声明；PDF、EPUB 是 Cangie 能预览的文档。
     let documents = [
         "application/pdf",
         "application/epub+zip",

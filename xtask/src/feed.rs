@@ -2,7 +2,7 @@
 //! `appcast-linux-arm64.xml`、`appcast-windows.xml`、`appcast-windows-arm64.xml`。
 //! 应用内更新读取本平台的那一个，从其中取更新包与签名。
 //!
-//! 每个更新包一项，文件名须为 `winc-<版本>-<架构>.AppImage` 或 `winc-<版本>-<架构>-setup.exe`。
+//! 每个更新包一项，文件名须为 `cangie-<版本>-<架构>.AppImage` 或 `cangie-<版本>-<架构>-setup.exe`。
 //! 更新包和 appcast 都用 `sign_update` 签名（EdDSA），`sign_update` 把 appcast 的签名写在文件末尾的
 //! 注释中。
 
@@ -91,7 +91,7 @@ pub fn write(
             platform.suffix()
         };
         let (version, arch) = parse_name(&name, suffix)
-            .ok_or_else(|| format!("{name} 不是 winc-<版本>-<架构>{suffix}"))?;
+            .ok_or_else(|| format!("{name} 不是 cangie-<版本>-<架构>{suffix}"))?;
         let (signature, length) = sign(&sign_update, file)?;
         packages.push(Package {
             version,
@@ -125,8 +125,8 @@ pub fn write(
 /// 由文件名得出（版本，架构）；格式不符时返回 `None`。
 fn parse_name(name: &str, suffix: &str) -> Option<(String, String)> {
     let rest = name
-        .strip_prefix("winc-")
-        .or_else(|| name.strip_prefix("Winc-"))?
+        .strip_prefix("cangie-")
+        .or_else(|| name.strip_prefix("Cangie-"))?
         .strip_suffix(suffix)?;
     let (version, arch) = if let Some(version) = rest
         .strip_suffix("-linux-x64")
@@ -153,11 +153,11 @@ fn parse_name(name: &str, suffix: &str) -> Option<(String, String)> {
 
 /// 返回运行 Sparkle 的 `sign_update` 的命令。
 ///
-/// 私钥取自环境变量 `WINC_SPARKLE_KEY_FILE` 指向的文件（GitHub Actions 中由 Secret 写成临时
+/// 私钥取自环境变量 `CANGIE_SPARKLE_KEY_FILE` 指向的文件（GitHub Actions 中由 Secret 写成临时
 /// 文件）；没有设置时 `sign_update` 从钥匙串中读取。
 fn sign_command(sign_update: &Path) -> Command {
     let mut command = Command::new(sign_update);
-    if let Some(key) = std::env::var_os("WINC_SPARKLE_KEY_FILE").filter(|k| !k.is_empty()) {
+    if let Some(key) = std::env::var_os("CANGIE_SPARKLE_KEY_FILE").filter(|k| !k.is_empty()) {
         command.arg("--ed-key-file").arg(key);
     }
     command
@@ -216,7 +216,7 @@ fn parse_signature(output: &str) -> Option<(String, u64)> {
 /// 各项按版本号从新到旧排列。
 fn feed(platform: Platform, packages: &[Package], base: &str) -> String {
     let mut sorted = packages.to_vec();
-    sorted.sort_by(|a, b| winc_config::compare_versions(&b.version, &a.version));
+    sorted.sort_by(|a, b| cangie_config::compare_versions(&b.version, &a.version));
     let items: String = sorted
         .iter()
         .map(|p| {
@@ -240,7 +240,7 @@ fn feed(platform: Platform, packages: &[Package], base: &str) -> String {
     format!(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n\
          <rss version=\"2.0\" xmlns:sparkle=\"http://www.andymatuschak.org/xml-namespaces/sparkle\">\n  \
-         <channel>\n    <title>winc</title>\n{items}  </channel>\n</rss>\n"
+         <channel>\n    <title>cangie</title>\n{items}  </channel>\n</rss>\n"
     )
 }
 

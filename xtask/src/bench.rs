@@ -43,9 +43,11 @@ pub fn bench(runs: usize) -> Result<bool, String> {
 
     samples().map_err(|e| e.to_string())?;
 
-    let exe = root()
-        .join("target/release")
-        .join(if cfg!(windows) { "winc.exe" } else { "winc" });
+    let exe = root().join("target/release").join(if cfg!(windows) {
+        "cangie.exe"
+    } else {
+        "cangie"
+    });
     let dir = samples_dir();
     let large = dir.join("large.rs");
     let mut ok = true;
@@ -230,7 +232,7 @@ fn epoch_ms() -> f64 {
         .map_or(0.0, |d| d.as_secs_f64() * 1000.0)
 }
 
-/// 返回从 winc 的输出里取到的 `WINC <key>=<value>` 中的数值。
+/// 返回从 cangie 的输出里取到的 `CANGIE <key>=<value>` 中的数值。
 fn field(output: &str, key: &str) -> Option<f64> {
     output
         .split_whitespace()
@@ -246,12 +248,12 @@ fn startup_once(exe: &Path, file: &Path) -> Result<f64, String> {
     let started = epoch_ms();
     let output = Command::new(exe)
         .arg(file)
-        .env("WINC_BENCH", "startup")
+        .env("CANGIE_BENCH", "startup")
         .stderr(Stdio::null())
         .output()
         .map_err(|e| e.to_string())?;
     let stdout = String::from_utf8_lossy(&output.stdout);
-    let present = field(&stdout, "first_present_epoch_ms").ok_or("winc 没有输出首帧时间戳")?;
+    let present = field(&stdout, "first_present_epoch_ms").ok_or("cangie 没有输出首帧时间戳")?;
     Ok(present - started)
 }
 
@@ -265,17 +267,17 @@ fn startup_once(exe: &Path, file: &Path) -> Result<f64, String> {
 fn scroll_once(exe: &Path, file: &Path, mode: &str) -> Result<(f64, f64), String> {
     let output = Command::new(exe)
         .arg(file)
-        .env("WINC_BENCH", mode)
+        .env("CANGIE_BENCH", mode)
         .stderr(Stdio::null())
         .output()
         .map_err(|e| e.to_string())?;
     let stdout = String::from_utf8_lossy(&output.stdout);
-    let p50 = field(&stdout, "p50_ms").ok_or("winc 没有输出滚动耗时")?;
-    let p95 = field(&stdout, "p95_ms").ok_or("winc 没有输出滚动耗时")?;
+    let p50 = field(&stdout, "p50_ms").ok_or("cangie 没有输出滚动耗时")?;
+    let p95 = field(&stdout, "p95_ms").ok_or("cangie 没有输出滚动耗时")?;
     Ok((p50, p95))
 }
 
-/// 以滚轮测量模式打开 `file`，返回 winc 的输出（含 `WINC wheel_frames=…` 一行）。
+/// 以滚轮测量模式打开 `file`，返回 cangie 的输出（含 `CANGIE wheel_frames=…` 一行）。
 ///
 /// # Errors
 ///
@@ -283,12 +285,12 @@ fn scroll_once(exe: &Path, file: &Path, mode: &str) -> Result<(f64, f64), String
 fn wheel_once(exe: &Path, file: &Path) -> Result<String, String> {
     let output = Command::new(exe)
         .arg(file)
-        .env("WINC_BENCH", "wheel")
+        .env("CANGIE_BENCH", "wheel")
         .stderr(Stdio::null())
         .output()
         .map_err(|e| e.to_string())?;
     let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
-    field(&stdout, "wheel_frames").ok_or("winc 没有输出滚轮测量结果")?;
+    field(&stdout, "wheel_frames").ok_or("cangie 没有输出滚轮测量结果")?;
     Ok(stdout)
 }
 
@@ -300,17 +302,17 @@ fn wheel_once(exe: &Path, file: &Path) -> Result<String, String> {
 fn progress_once(exe: &Path, file: &Path, mode: &str) -> Result<(f64, f64), String> {
     let output = Command::new(exe)
         .arg(file)
-        .env("WINC_BENCH", mode)
+        .env("CANGIE_BENCH", mode)
         .stderr(Stdio::null())
         .output()
         .map_err(|e| e.to_string())?;
     let stdout = String::from_utf8_lossy(&output.stdout);
-    let ms = field(&stdout, "progress_ms").ok_or("winc 没有输出耗时")?;
-    let frames = field(&stdout, "progress_frames").ok_or("winc 没有输出帧数")?;
+    let ms = field(&stdout, "progress_ms").ok_or("cangie 没有输出耗时")?;
+    let frames = field(&stdout, "progress_frames").ok_or("cangie 没有输出帧数")?;
     Ok((ms, frames))
 }
 
-/// 以测量模式 `mode`（即传给 `WINC_BENCH` 的值）打开 `path`，等 2.5 秒后采样。
+/// 以测量模式 `mode`（即传给 `CANGIE_BENCH` 的值）打开 `path`，等 2.5 秒后采样。
 ///
 /// 返回（物理内存 MB，RSS MB）；不在 macOS 上时返回 `None`。
 ///
@@ -324,7 +326,7 @@ fn memory_once(exe: &Path, path: &Path, mode: &str) -> Result<Option<(f64, f64)>
 
     let mut child = Command::new(exe)
         .arg(path)
-        .env("WINC_BENCH", mode)
+        .env("CANGIE_BENCH", mode)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
@@ -354,7 +356,7 @@ fn memory_once(exe: &Path, path: &Path, mode: &str) -> Result<Option<(f64, f64)>
 
 /// 解析 `footprint` 的一行输出，把内存量换算为 MB。
 ///
-/// 输入形如 `winc [123]: 64-bit    Footprint: 49 MB (16384 bytes per page)`。
+/// 输入形如 `cangie [123]: 64-bit    Footprint: 49 MB (16384 bytes per page)`。
 fn parse_footprint(output: &str) -> Option<f64> {
     let rest = output.split("Footprint:").nth(1)?.trim_start();
     let mut parts = rest.split_whitespace();

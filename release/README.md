@@ -1,4 +1,4 @@
-# Releasing winc
+# Releasing cangie
 
 Every merge into `main` is a release. It creates the annotated tag `v<version>`, explicitly
 dispatches the Release workflow on that tag, builds six native targets, and assembles one
@@ -29,7 +29,7 @@ of releasing it again. To retry a failed build, rerun the Release workflow on th
 
 The release version is the single line of the `VERSION` file at the repository root. To prepare a
 version, edit that file, commit it, then merge into `main`. The program reads the same file at
-compile time through the `winc-version` crate.
+compile time through the `cangie-version` crate.
 
 The crates themselves carry no version: Cargo hashes a package's version into its build
 artifacts, so a version in `Cargo.toml` would rebuild every crate from scratch on each release and
@@ -54,30 +54,30 @@ approval before the platform builds start, and the Arch repository run waits aga
 
 | Secrets | Purpose |
 | --- | --- |
-| `WINC_UPDATE_PRIVATE_KEY` | Required: contents of a current Sparkle exported key file, base64 encoding a 32-byte Ed25519 seed |
+| `CANGIE_UPDATE_PRIVATE_KEY` | Required: contents of a current Sparkle exported key file, base64 encoding a 32-byte Ed25519 seed |
 | `SIGN_AND_NOTARIZE_SCRIPT_URL`, `SIGN_AND_NOTARIZE_BASE_URL`, `SIGN_AND_NOTARIZE_API_TOKEN`, `SIGN_AND_NOTARIZE_HELPER_URL` | Optional external Apple signing provider; configure all four together |
 | `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_PASSWORD` | Optional local Apple Developer ID provider; certificate is a base64-encoded P12 |
 | `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD` | Optional Windows Authenticode provider; certificate is a base64-encoded PFX |
 
-The four external signing Secrets already configured for Winc retain their original names and
+The four external signing Secrets already configured for Cangie retain their original names and
 meaning. A complete external provider takes priority over local Apple credentials. Partial provider
 configuration fails; with no Apple provider, packages are ad-hoc signed. Without a Windows
 certificate, installers are unsigned. Updater signatures remain mandatory on every platform.
 
-`WINC_UPDATE_PRIVATE_KEY` is a **Sparkle seed** that signs every update package and appcast. Store
+`CANGIE_UPDATE_PRIVATE_KEY` is a **Sparkle seed** that signs every update package and appcast. Store
 it in the `release` environment; it is never shared with other projects. With the pinned Sparkle
-tools, generate a dedicated Winc key and export it using
-`generate_keys --account com.deeix.winc`, followed by
-`generate_keys --account com.deeix.winc -x <private-key-file>`. Use the exported file's contents as
+tools, generate a dedicated Cangie key and export it using
+`generate_keys --account com.deeix.cangie`, followed by
+`generate_keys --account com.deeix.cangie -x <private-key-file>`. Use the exported file's contents as
 the Secret; do not commit it. Older 96-byte Sparkle exports are rejected.
 Keep this key across releases: an installed application trusts the public key embedded in its build.
 
-The build derives `WINC_UPDATE_PUBLIC_KEY` from that seed and `WINC_UPDATE_CHANNELS` from the
+The build derives `CANGIE_UPDATE_PUBLIC_KEY` from that seed and `CANGIE_UPDATE_CHANNELS` from the
 version (see below). Neither needs a repository Variable.
 
 ## Artifacts and updates
 
-| Platform | Release filenames, prefixed with `Winc-<version>-` |
+| Platform | Release filenames, prefixed with `Cangie-<version>-` |
 | --- | --- |
 | macOS Apple silicon | `macos-arm64.dmg` |
 | macOS Intel | `macos-x64.dmg` |
@@ -95,7 +95,7 @@ rpmbuild derives the glibc requirement, and the window system libraries loaded a
 required by soname, so it installs on Fedora 40 or newer, RHEL 8 or newer and openSUSE Tumbleweed;
 it is installed into AlmaLinux 8, which has glibc 2.28, as part of the build. Debian and RPM
 prerelease versions use `~` so the final release sorts after its betas.
-Stable `X.Y.Z` releases also include `winc-<version>-1-x86_64.pkg.tar.zst` built from the same
+Stable `X.Y.Z` releases also include `cangie-<version>-1-x86_64.pkg.tar.zst` built from the same
 x86_64 Linux binaries. The Arch package uses pacman for updates.
 
 Each release also has six signed appcasts for the in-app updater: `appcast-macos-arm64.xml`,
@@ -110,80 +110,80 @@ opens the downloads page, or suggests `pacman -Syu` for the Arch package. `SHA25
 
 Both read the published GitHub Release; neither is built here.
 
-- **winget** (`DEEIX-AI.Winc`): `release-winget.yml` runs `release/windows/winget.sh` when a stable
+- **winget** (`DEEIX-AI.Cangie`): `release-winget.yml` runs `release/windows/winget.sh` when a stable
   release is published. It hands the `-setup.exe` and `.msi` URLs to a pinned Komac, which opens the
   pull request in microsoft/winget-pkgs. It needs the `WINGET_TOKEN` Secret: a classic token with
   the `public_repo` scope. That scope can write to every public repository the account can, so use
   an account that has nothing but a fork of winget-pkgs. Without the Secret the job does nothing.
   The installers update themselves, so winget only sees the newer version.
-- **Scoop** (`winc`, in the Extras bucket): the manifest lives in ScoopInstaller/Extras and its bot
+- **Scoop** (`cangie`, in the Extras bucket): the manifest lives in ScoopInstaller/Extras and its bot
   follows new releases. It depends on these names staying as they are: the tag `v<version>`, the
-  asset `Winc-<version>-windows-x64-portable.zip`, `SHA256SUMS`, and `winc.exe`, `bin\winc.cmd` and
+  asset `Cangie-<version>-windows-x64-portable.zip`, `SHA256SUMS`, and `cangie.exe`, `bin\cangie.cmd` and
   the `data` folder inside the zip. Scoop keeps `data` across versions. A Scoop install does not
-  update itself: it finds Scoop's record beside `winc.exe` and tells the user to run
-  `scoop update winc`.
+  update itself: it finds Scoop's record beside `cangie.exe` and tells the user to run
+  `scoop update cangie`.
 
-### Update channel (winc.si)
+### Update channel (cangie.si)
 
-The workflows only produce these files; winc.si deploys them and serves the update channel. The
+The workflows only produce these files; cangie.si deploys them and serves the update channel. The
 contract between the two:
 
 | Version | Channel URL built into the app |
 | --- | --- |
-| Release, such as `1.2.0` | `https://winc.si/releases` |
-| Prerelease, such as `1.2.0-beta.1` | `https://winc.si/releases/beta` |
+| Release, such as `1.2.0` | `https://cangie.si/releases` |
+| Prerelease, such as `1.2.0-beta.1` | `https://cangie.si/releases/beta` |
 
 The app reads `<channel URL>/appcast-<platform>.xml`, and each appcast's download URLs are
 `<channel URL>/<file name>`. To ship a version, deploy its appcasts and the files they list to that
-URL. Appcasts are signed, so winc.si must serve them unchanged. The channel URL is defined once,
+URL. Appcasts are signed, so cangie.si must serve them unchanged. The channel URL is defined once,
 in `channelBase` in `release/common/config.mjs`.
 
 The in-app release notes are not part of a channel. The app reads
-`https://winc.si/releases/notes/<language>.md` (`en.md`, `zh-cn.md`) when the user opens them;
-winc.si generates these files from its changelog. Each release starts with a `## <version> · <date>`
-line, which the app uses to pick the releases to show (`crates/winc-app/src/release_notes.rs`).
+`https://cangie.si/releases/notes/<language>.md` (`en.md`, `zh-cn.md`) when the user opens them;
+cangie.si generates these files from its changelog. Each release starts with a `## <version> · <date>`
+line, which the app uses to pick the releases to show (`crates/cangie-app/src/release_notes.rs`).
 
 Windows NSIS installations are per-user; MSI installations are per-machine and use the fixed
 UpgradeCode `00FDC6A5-D527-59AE-B4A5-E051B25222F3`. Do not change it between releases. Each installer
-writes `winc-installation` beside the executable. The updater selects the matching NSIS/MSI
+writes `cangie-installation` beside the executable. The updater selects the matching NSIS/MSI
 enclosure, verifies its signature, waits for the app to exit, installs silently, and restarts only
 when requested. MSI updates request elevation when required. Portable Windows and deb installations
 continue to use manual or package-manager updates.
 
-### Arch repository (winc.si)
+### Arch repository (cangie.si)
 
-The **Release · Sign Arch repository** workflow stages `deeix-ai-winc` after a stable GitHub
+The **Release · Sign Arch repository** workflow stages `deeix-ai-cangie` after a stable GitHub
 Release is published. Add the following secrets to the `release` environment.
 
 | Name | Value |
 | --- | --- |
-| `WINC_ARCH_SIGNING_PRIVATE_KEY` | Passphrase-protected OpenPGP signing key exported with `gpg --armor --export-secret-keys <fingerprint>` |
-| `WINC_ARCH_SIGNING_PASSPHRASE` | Passphrase for the Arch signing key |
-| `WINC_ARCH_SIGNING_FINGERPRINT` | Full 40-digit uppercase fingerprint without spaces |
+| `CANGIE_ARCH_SIGNING_PRIVATE_KEY` | Passphrase-protected OpenPGP signing key exported with `gpg --armor --export-secret-keys <fingerprint>` |
+| `CANGIE_ARCH_SIGNING_PASSPHRASE` | Passphrase for the Arch signing key |
+| `CANGIE_ARCH_SIGNING_FINGERPRINT` | Full 40-digit uppercase fingerprint without spaces |
 
-After signing succeeds, download `winc-arch-repo-<tag>.zip` from the release's Assets and deploy its
-contents under `https://winc.si/releases/arch/`. Deploy releases in version order. Upload the
+After signing succeeds, download `cangie-arch-repo-<tag>.zip` from the release's Assets and deploy its
+contents under `https://cangie.si/releases/arch/`. Deploy releases in version order. Upload the
 versioned package and its signature before publishing the indexes and matching signatures together.
 Use the generated installer and publish the full fingerprint on the download page after verifying
 the first deployment.
 
 For local signing, set the same fingerprint and run `bash release/linux/arch/prepare-repo.sh --tag
-v1.2.3 --out target/winc-arch-v1.2.3` on an Arch machine with the signing key and an authenticated `gh`.
+v1.2.3 --out target/cangie-arch-v1.2.3` on an Arch machine with the signing key and an authenticated `gh`.
 
 On x86_64 Arch Linux or an Arch-based distribution (CachyOS, EndeavourOS, Omarchy and others that
 set `ID_LIKE=arch` or ship `/etc/arch-release`), download and run the installer to configure the
-signed repository and install Winc. The installer places the repository ahead of the others in
+signed repository and install Cangie. The installer places the repository ahead of the others in
 `/etc/pacman.conf`, because pacman takes a package from the first repository that has it and Arch's
-`extra` repository also ships winc; running it again moves an existing entry there. It then runs a
+`extra` repository also ships cangie; running it again moves an existing entry there. It then runs a
 full system upgrade and prompts for confirmation.
 
 ```bash
 curl --proto '=https' --tlsv1.2 -fL -o install-arch.sh \
-  https://winc.si/releases/arch/install-arch.sh
+  https://cangie.si/releases/arch/install-arch.sh
 sudo bash ./install-arch.sh
 ```
 
-Once the repository is configured, install with `sudo pacman -Syu winc` and update with
+Once the repository is configured, install with `sudo pacman -Syu cangie` and update with
 `sudo pacman -Syu`.
 
 ## Verification and publication

@@ -7,7 +7,7 @@ Actions=openInWinc;
 X-KDE-Priority=TopLevel
 
 [Desktop Action openInWinc]
-Name=Open in Winc
-Name[zh_CN]=在 Winc 中打开
-Icon=winc
-Exec=winc %F
+Name=Open in Cangie
+Name[zh_CN]=在 Cangie 中打开
+Icon=cangie
+Exec=cangie %F

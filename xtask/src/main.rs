@@ -4,15 +4,15 @@
 //! cargo xtask samples          生成测试样本到 target/samples/
 //! cargo xtask bench [次数]      构建 release，测启动、内存、滚动，对照预算（默认启动测 20 次）
 //! cargo xtask app [--target 目标] [--no-build]
-//!                              构建 release，组成临时签名的 macOS 应用 winc.app；目标是
+//!                              构建 release，组成临时签名的 macOS 应用 cangie.app；目标是
 //!                              aarch64-apple-darwin 或 x86_64-apple-darwin，默认本机的架构
 //! cargo xtask sparkle          取得固定版本的 Sparkle，输出 Sparkle 的工具目录（发布更新用）
 //! cargo xtask linux-appcast 目录 地址 AppImage…
 //!                              生成签名的 Linux 版 appcast（发布更新用）
 //! cargo xtask windows-appcast 目录 地址 安装包…
 //!                              生成签名的 Windows 版 appcast（发布更新用）
-//! cargo xtask dmg              构建 release，打成 macOS 的 winc.app 和安装用的 dmg
-//! cargo xtask dmg --app 路径    把签好名的 winc.app 原样做成 dmg，不重新构建、不重新签名
+//! cargo xtask dmg              构建 release，打成 macOS 的 cangie.app 和安装用的 dmg
+//! cargo xtask dmg --app 路径    把签好名的 cangie.app 原样做成 dmg，不重新构建、不重新签名
 //!     [--output 路径]           指定最终 dmg 的路径
 //! cargo xtask icons 目录        从应用的 SVG 生成打包用的 PNG 和 ICO
 //! cargo xtask server [目标…]     构建各个架构的远端服务进程到 target/remote-server/（打包用）；
@@ -161,7 +161,7 @@ fn root() -> PathBuf {
         .to_path_buf()
 }
 
-/// 构建 release 版的主程序 `winc-app` 和终端模块的辅助进程 `winc-pty`。
+/// 构建 release 版的主程序 `cangie-app` 和终端模块的辅助进程 `cangie-pty`。
 ///
 /// `targets` 为空时构建本机架构，否则构建列出的各个目标（如 `aarch64-apple-darwin`）。构建带
 /// `--locked`，依赖版本与 `Cargo.lock` 一致。
@@ -176,9 +176,9 @@ fn build_release(targets: &[&str]) -> Result<(), String> {
             "--release",
             "--locked",
             "-p",
-            "winc",
+            "cangie",
             "-p",
-            "winc-pty",
+            "cangie-pty",
         ])
         .args(targets.iter().flat_map(|t| ["--target", t]))
         .current_dir(root())

@@ -45,7 +45,7 @@ concurrency:
 
 jobs:
   drafts:
-    if: github.repository == 'DEEIX-AI/Winc'
+    if: github.repository == 'DEEIX-AI/Cangie'
     runs-on: ubuntu-24.04
     environment:
       name: drafts

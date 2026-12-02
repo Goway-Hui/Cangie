@@ -66,7 +66,7 @@ function existingDraft(releases, tag) {
 }
 
 function releaseNotes(version) {
-  const stem = `Winc-${version}`;
+  const stem = `Cangie-${version}`;
   const arch = releaseAssets("linux-x64", version).find((asset) => asset.directory === "arch");
   return `### ⏬ Download
 
@@ -83,7 +83,7 @@ ${arch ? `| Arch Linux · x86_64 | \`${arch.name}\` |\n` : ""}| Windows · x86_6
 | Windows · ARM64 · MSI | \`${stem}-windows-arm64.msi\` |
 | Windows · ARM64 · Portable | \`${stem}-windows-arm64-portable.zip\` |
 
-Checksums are in \`SHA256SUMS\`. The signed \`appcast-*.xml\` files are the in-app update feeds deployed to winc.si.
+Checksums are in \`SHA256SUMS\`. The signed \`appcast-*.xml\` files are the in-app update feeds deployed to cangie.si.
 `;
 }
 

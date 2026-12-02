@@ -1,0 +1,235 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1024"
+  height="1024"
+  viewBox="0 0 1024 1024"
+  fill="none"
+>
+  <title>Cangie App Logo</title>
+
+  <defs>
+    <!-- 深空曜石靛底板（凸显仓颉蓝与翡翠绿） -->
+    <linearGradient
+      id="background"
+      x1="150" y1="56"
+      x2="860" y2="964"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#1D2B58"/>
+      <stop offset="0.45" stop-color="#131B3A"/>
+      <stop offset="1" stop-color="#0A0F24"/>
+    </linearGradient>
+
+    <radialGradient
+      id="blueGlow"
+      cx="0" cy="0" r="1"
+      gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(320 340) rotate(25) scale(540 480)"
+    >
+      <stop offset="0" stop-color="#2D77EE" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#131B3A" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient
+      id="emeraldGlow"
+      cx="0" cy="0" r="1"
+      gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(720 620) rotate(90) scale(480 480)"
+    >
+      <stop offset="0" stop-color="#2EE89F" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#0A0F24" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient
+      id="rimStroke"
+      x1="512" y1="56"
+      x2="512" y2="966"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#76B4FF" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#3FE8A8" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#050816" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- 左侧透视方括号 [（仓颉蓝立体三折面） -->
+    <linearGradient
+      id="leftSpine"
+      x1="240" y1="220"
+      x2="390" y2="800"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#58A6FF"/>
+      <stop offset="0.45" stop-color="#2D77EE"/>
+      <stop offset="1" stop-color="#1952CC"/>
+    </linearGradient>
+
+    <linearGradient
+      id="leftTop"
+      x1="260" y1="220"
+      x2="610" y2="310"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#EEF6FF"/>
+      <stop offset="0.32" stop-color="#8AC0FF"/>
+      <stop offset="1" stop-color="#3884F8"/>
+    </linearGradient>
+
+    <linearGradient
+      id="leftBottom"
+      x1="260" y1="800"
+      x2="610" y2="700"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#1646B8"/>
+      <stop offset="0.6" stop-color="#2466DF"/>
+      <stop offset="1" stop-color="#4A94FF"/>
+    </linearGradient>
+
+    <!-- 右侧透视方括号 ]（仓颉翡翠绿立体三折面） -->
+    <linearGradient
+      id="rightSpine"
+      x1="660" y1="280"
+      x2="790" y2="750"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#60FBC0"/>
+      <stop offset="0.48" stop-color="#2EE89F"/>
+      <stop offset="1" stop-color="#14BD7B"/>
+    </linearGradient>
+
+    <linearGradient
+      id="rightTop"
+      x1="580" y1="330"
+      x2="780" y2="290"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#ECFFF7"/>
+      <stop offset="0.38" stop-color="#76FCC8"/>
+      <stop offset="1" stop-color="#2BE49C"/>
+    </linearGradient>
+
+    <linearGradient
+      id="rightBottom"
+      x1="580" y1="690"
+      x2="780" y2="740"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#1AC685"/>
+      <stop offset="1" stop-color="#0E9B65"/>
+    </linearGradient>
+
+    <!-- 中心焦点圆点 -->
+    <linearGradient
+      id="dot"
+      x1="0.15" y1="0.1"
+      x2="0.88" y2="0.92"
+      gradientUnits="objectBoundingBox"
+    >
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#F2F9FF"/>
+      <stop offset="1" stop-color="#C8E4FE"/>
+    </linearGradient>
+
+    <path
+      id="leftBracket"
+      d="M 239.6 218.8 L 612.8 265.6 L 612.8 273.4 L 461.9 322.8 L 364.4 311.1 L 364.4 712.8 L 461.9 701.1 L 612.8 750.5 L 612.8 758.3 L 239.6 805.2 Z"
+    />
+    <path
+      id="rightBracket"
+      d="M 584.1 331.9 L 742.8 281.2 L 784.4 286.4 L 784.4 737.5 L 742.8 742.8 L 584.1 692.0 L 584.1 685.5 L 663.5 676.5 L 663.5 347.5 L 584.1 338.4 Z"
+    />
+  </defs>
+
+  <!-- 四周透明 -->
+  <rect
+    x="52"
+    y="52"
+    width="920"
+    height="918"
+    rx="222"
+    fill="url(#background)"
+  />
+  <rect
+    x="52"
+    y="52"
+    width="920"
+    height="918"
+    rx="222"
+    fill="url(#blueGlow)"
+  />
+  <rect
+    x="52"
+    y="52"
+    width="920"
+    height="918"
+    rx="222"
+    fill="url(#emeraldGlow)"
+  />
+  <rect
+    x="56"
+    y="56"
+    width="912"
+    height="910"
+    rx="218"
+    stroke="url(#rimStroke)"
+    stroke-width="8"
+  />
+
+  <!-- 丝带轮廓与折面 -->
+  <g transform="translate(0, 24)" opacity="0.45" fill="#040714">
+    <use href="#leftBracket"/>
+    <use href="#rightBracket"/>
+  </g>
+
+  <!-- 左侧官方仓颉蓝 [ -->
+  <path
+    d="M 239.6 218.8 L 612.8 265.6 L 612.8 273.4 L 461.9 322.8 L 364.4 311.1 Z"
+    fill="url(#leftTop)"
+  />
+  <path
+    d="M 364.4 712.8 L 461.9 701.1 L 612.8 750.5 L 612.8 758.3 L 239.6 805.2 Z"
+    fill="url(#leftBottom)"
+  />
+  <path
+    d="M 239.6 218.8 L 364.4 311.1 L 364.4 712.8 L 239.6 805.2 Z"
+    fill="url(#leftSpine)"
+  />
+  <path
+    d="M 348.8 299.4 L 364.4 311.1 L 364.4 712.8 L 348.8 724.5 Z"
+    fill="#FFFFFF"
+    opacity="0.24"
+  />
+
+  <!-- 右侧官方仓颉翡翠绿 ] -->
+  <path
+    d="M 584.1 331.9 L 742.8 281.2 L 784.4 286.4 L 663.5 347.5 L 584.1 338.4 Z"
+    fill="url(#rightTop)"
+  />
+  <path
+    d="M 663.5 676.5 L 784.4 737.5 L 742.8 742.8 L 584.1 692.0 L 584.1 685.5 Z"
+    fill="url(#rightBottom)"
+  />
+  <path
+    d="M 663.5 347.5 L 784.4 286.4 L 784.4 737.5 L 663.5 676.5 Z"
+    fill="url(#rightSpine)"
+  />
+  <path
+    d="M 663.5 347.5 L 679.0 339.8 L 679.0 684.2 L 663.5 676.5 Z"
+    fill="#FFFFFF"
+    opacity="0.24"
+  />
+
+  <circle
+    cx="504.8"
+    cy="528.0"
+    r="44"
+    fill="#040714"
+    opacity="0.38"
+  />
+  <circle
+    cx="504.8"
+    cy="512.0"
+    r="44"
+    fill="url(#dot)"
+  />
+</svg>

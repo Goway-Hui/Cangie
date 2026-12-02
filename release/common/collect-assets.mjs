@@ -33,12 +33,12 @@ export function releaseAssets(platform, version) {
   if (!specifications[platform]) throw new Error(`unsupported release platform: ${platform}`);
   const assets = specifications[platform].map(([directory, suffix, role]) => ({
     directory, extension: suffix, update: role === "update", feed: role === "feed",
-    name: role === "feed" ? suffix : `Winc-${version}-${platform}${suffix}`,
+    name: role === "feed" ? suffix : `Cangie-${version}-${platform}${suffix}`,
   }));
   if (platform === "linux-x64" && /^\d+\.\d+\.\d+$/.test(version)) {
     assets.push({
       directory: "arch", extension: ".pkg.tar.zst", update: false, feed: false,
-      name: `winc-${version}-1-x86_64.pkg.tar.zst`,
+      name: `cangie-${version}-1-x86_64.pkg.tar.zst`,
     });
   }
   return assets;

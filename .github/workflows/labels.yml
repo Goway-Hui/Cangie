@@ -21,7 +21,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-24.04
-    if: github.repository == 'DEEIX-AI/Winc'
+    if: github.repository == 'DEEIX-AI/Cangie'
     steps:
       - uses: actions/checkout@v7
         with:

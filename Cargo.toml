@@ -1,33 +1,33 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "xtask"]
-default-members = ["crates/winc"]
+default-members = ["crates/cangie"]
 
 [workspace.package]
 edition = "2024"
 rust-version = "1.89"
 publish = false
 license = "GPL-3.0-or-later"
-repository = "https://github.com/DEEIX-AI/Winc"
-homepage = "https://winc.si"
+repository = "https://github.com/DEEIX-AI/Cangie"
+homepage = "https://cangie.si"
 
 [workspace.dependencies]
-winc-config = { path = "crates/winc-config" }
-winc-core = { path = "crates/winc-core" }
-winc-emoji = { path = "crates/winc-emoji" }
-winc-syntax = { path = "crates/winc-syntax" }
-winc-search = { path = "crates/winc-search" }
-winc-lsp = { path = "crates/winc-lsp" }
-winc-editor = { path = "crates/winc-editor" }
-winc-preview = { path = "crates/winc-preview" }
-winc-pty = { path = "crates/winc-pty" }
-winc-i18n = { path = "crates/winc-i18n" }
-winc-version = { path = "crates/winc-version" }
-winc-backend = { path = "crates/winc-backend" }
-winc-app = { path = "crates/winc-app" }
-winc-typeset = { path = "crates/winc-typeset" }
-winc-vim = { path = "crates/winc-vim" }
-winc-watch = { path = "crates/winc-watch" }
+cangie-config = { path = "crates/cangie-config" }
+cangie-core = { path = "crates/cangie-core" }
+cangie-emoji = { path = "crates/cangie-emoji" }
+cangie-syntax = { path = "crates/cangie-syntax" }
+cangie-search = { path = "crates/cangie-search" }
+cangie-lsp = { path = "crates/cangie-lsp" }
+cangie-editor = { path = "crates/cangie-editor" }
+cangie-preview = { path = "crates/cangie-preview" }
+cangie-pty = { path = "crates/cangie-pty" }
+cangie-i18n = { path = "crates/cangie-i18n" }
+cangie-version = { path = "crates/cangie-version" }
+cangie-backend = { path = "crates/cangie-backend" }
+cangie-app = { path = "crates/cangie-app" }
+cangie-typeset = { path = "crates/cangie-typeset" }
+cangie-vim = { path = "crates/cangie-vim" }
+cangie-watch = { path = "crates/cangie-watch" }
 
 # CPUI 的渲染层：文字整形、字形光栅化和 CPU 合成。
 cpui-render = "0.1.2"
@@ -62,7 +62,7 @@ ignore = "0.4"
 # 格式化超时时连同子进程一起杀掉整个进程组（`kill(-pgid)`）。
 # 本来就在依赖树里（winit、memmap2 都用它）。
 libc = "0.2"
-# 终端的 VT 序列切分（VT 解析状态机），只有辅助进程 winc-pty 用到。
+# 终端的 VT 序列切分（VT 解析状态机），只有辅助进程 cangie-pty 用到。
 vte = { version = "0.15", default-features = false, features = ["std"] }
 notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
 # 语言服务器登记的文件监视模式（LSP 的 glob）；本来就在依赖树里（`ignore` 使用它）。
@@ -73,7 +73,7 @@ chardetng = "0.1"
 # 图片预览：PNG、JPEG、GIF、WebP 的解码，纯 Rust，各平台一样
 # （BMP、ICO 自己解，SVG 用 swash 里的 zeno 画）。
 # macOS 上要缩小的 JPEG 例外，交给系统的 ImageIO 按目标大小解码
-# （winc-preview 的 src/image/imageio.rs）。
+# （cangie-preview 的 src/image/imageio.rs）。
 png = "0.18"
 zune-jpeg = { version = "0.5", default-features = false, features = ["std"] }
 gif = { version = "0.14", default-features = false, features = ["std"] }
@@ -111,7 +111,7 @@ undocumented_unsafe_blocks = "warn"
 doc_markdown = "warn"
 
 # 调试信息只留行号：崩溃、panic 的回溯仍然有文件和行号，只是调试器里看不了局部变量（要看时本地
-# 临时改回 `true`）。依赖不留调试信息。实测：干净构建 winc-app 的测试 29 → 24 s，
+# 临时改回 `true`）。依赖不留调试信息。实测：干净构建 cangie-app 的测试 29 → 24 s，
 # target 1.4 → 0.9 GB，改一个文件后的增量构建不变。
 [profile.dev]
 debug = "line-tables-only"
@@ -136,9 +136,9 @@ panic = "abort"
 opt-level = "s"
 
 # 应用层按体积优化（二进制小约 0.7 MB）：其中是事件处理、命令、布局和各界面的绘制；逐像素合成、
-# 文本存储、语法高亮、查找在各自的 crate 中，级别不变。可执行文件单独在 `winc` crate 中：
+# 文本存储、语法高亮、查找在各自的 crate 中，级别不变。可执行文件单独在 `cangie` crate 中：
 # 链接时优化的流程由可执行 crate 的级别决定，该 crate 设为 `"s"` 时二进制反而增大。
-[profile.release.package.winc-app]
+[profile.release.package.cangie-app]
 opt-level = "s"
 
 # 渲染层：逐像素合成、字形光栅化每帧都经过它。

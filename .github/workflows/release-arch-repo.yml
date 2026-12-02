@@ -10,7 +10,7 @@ permissions:
 jobs:
   sign:
     if: >-
-      github.repository == 'DEEIX-AI/Winc' && !github.event.release.draft &&
+      github.repository == 'DEEIX-AI/Cangie' && !github.event.release.draft &&
       !github.event.release.prerelease && !contains(github.event.release.tag_name, '+') &&
       !contains(github.event.release.tag_name, '-')
     runs-on: ubuntu-24.04
@@ -35,27 +35,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-          WINC_ARCH_SIGNING_FINGERPRINT: ${{ secrets.WINC_ARCH_SIGNING_FINGERPRINT }}
-          WINC_ARCH_SIGNING_PRIVATE_KEY: ${{ secrets.WINC_ARCH_SIGNING_PRIVATE_KEY }}
-          WINC_ARCH_SIGNING_PASSPHRASE: ${{ secrets.WINC_ARCH_SIGNING_PASSPHRASE }}
+          CANGIE_ARCH_SIGNING_FINGERPRINT: ${{ secrets.CANGIE_ARCH_SIGNING_FINGERPRINT }}
+          CANGIE_ARCH_SIGNING_PRIVATE_KEY: ${{ secrets.CANGIE_ARCH_SIGNING_PRIVATE_KEY }}
+          CANGIE_ARCH_SIGNING_PASSPHRASE: ${{ secrets.CANGIE_ARCH_SIGNING_PASSPHRASE }}
         run: |
-          : "${WINC_ARCH_SIGNING_PRIVATE_KEY:?is not set in the release environment}"
-          : "${WINC_ARCH_SIGNING_PASSPHRASE:?is not set in the release environment}"
-          : "${WINC_ARCH_SIGNING_FINGERPRINT:?is not set in the release environment}"
+          : "${CANGIE_ARCH_SIGNING_PRIVATE_KEY:?is not set in the release environment}"
+          : "${CANGIE_ARCH_SIGNING_PASSPHRASE:?is not set in the release environment}"
+          : "${CANGIE_ARCH_SIGNING_FINGERPRINT:?is not set in the release environment}"
           umask 077
           GNUPGHOME=$(mktemp -d)
           export GNUPGHOME
           trap 'gpgconf --kill all || true; rm -rf -- "$GNUPGHOME"' EXIT
           # repo-add 调用 gpg 时也使用临时目录中的非交互签名配置。
-          printf '%s\n' "$WINC_ARCH_SIGNING_PASSPHRASE" > "$GNUPGHOME/passphrase"
+          printf '%s\n' "$CANGIE_ARCH_SIGNING_PASSPHRASE" > "$GNUPGHOME/passphrase"
           printf 'batch\npinentry-mode loopback\npassphrase-file %s\n' "$GNUPGHOME/passphrase" > "$GNUPGHOME/gpg.conf"
-          printf '%s\n' "$WINC_ARCH_SIGNING_PRIVATE_KEY" | gpg --import
-          unset WINC_ARCH_SIGNING_PRIVATE_KEY WINC_ARCH_SIGNING_PASSPHRASE
-          bash release/linux/arch/prepare-repo.sh --tag "$RELEASE_TAG" --out target/winc-arch-repo
+          printf '%s\n' "$CANGIE_ARCH_SIGNING_PRIVATE_KEY" | gpg --import
+          unset CANGIE_ARCH_SIGNING_PRIVATE_KEY CANGIE_ARCH_SIGNING_PASSPHRASE
+          bash release/linux/arch/prepare-repo.sh --tag "$RELEASE_TAG" --out target/cangie-arch-repo
       - uses: actions/upload-artifact@v7
         with:
-          name: winc-arch-repo-${{ github.event.release.tag_name }}
-          path: target/winc-arch-repo
+          name: cangie-arch-repo-${{ github.event.release.tag_name }}
+          path: target/cangie-arch-repo
           compression-level: 0
           if-no-files-found: error
           overwrite: true
@@ -65,8 +65,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          archive="target/winc-arch-repo-${RELEASE_TAG}.zip"
+          archive="target/cangie-arch-repo-${RELEASE_TAG}.zip"
           # 签名阶段使用私有权限，部署文件需要允许静态服务器读取。
-          chmod -R u=rwX,go=rX target/winc-arch-repo
-          bsdtar --format zip -cf "$archive" -C target/winc-arch-repo .
+          chmod -R u=rwX,go=rX target/cangie-arch-repo
+          bsdtar --format zip -cf "$archive" -C target/cangie-arch-repo .
           gh release upload "$RELEASE_TAG" "$archive" --repo "$GH_REPO" --clobber

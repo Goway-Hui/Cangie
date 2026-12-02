@@ -1,6 +1,6 @@
-# Contributing to winc
+# Contributing to cangie
 
-Thank you for helping improve winc. This guide explains how to propose a change and what a pull
+Thank you for helping improve cangie. This guide explains how to propose a change and what a pull
 request needs before it can be merged.
 
 ## Before You Start
@@ -16,14 +16,14 @@ request needs before it can be merged.
 
 ## Issues
 
-Open issues from the [issue forms](https://github.com/DEEIX-AI/Winc/issues/new/choose), also when
+Open issues from the [issue forms](https://github.com/DEEIX-AI/Cangie/issues/new/choose), also when
 writing them with a tool, and keep the headings: the forms set the issue type, and a workflow labels
 each issue by its answers. An issue written without a form is marked `status: needs template` until
 it is edited to follow one.
 
 | Label | Meaning |
 | --- | --- |
-| `area: …` | The part of winc concerned, from the Area field |
+| `area: …` | The part of cangie concerned, from the Area field |
 | `platform: …`, `arch: …` | The system and processor, from the Platform field |
 | `status: needs template` | Not written with a form; cleared once it is edited to follow one |
 | `status: needs info` | Waiting for the author; closed after 14 days without a reply and reopened when the author replies |
@@ -45,7 +45,7 @@ The labels are defined in [labels.json](labels.json).
 
 ## Setting Up
 
-winc builds with Rust 1.99.1; `rust-toolchain.toml` selects the toolchain and installs rustfmt and
+cangie builds with Rust 1.99.1; `rust-toolchain.toml` selects the toolchain and installs rustfmt and
 clippy.
 
 ```bash
@@ -86,9 +86,9 @@ include the results in the pull request.
 - Follow the structure of the surrounding code: put logic in the crate that owns it (see the crate
   table in the [README](../README.md)), and keep platform-specific code behind the existing platform
   modules.
-- Avoid new dependencies unless they are clearly needed. winc keeps its binary small and its startup
+- Avoid new dependencies unless they are clearly needed. cangie keeps its binary small and its startup
   fast, so every dependency is weighed against that.
-- Interface strings live in the Fluent bundles of `winc-i18n`. Add new strings in both English
+- Interface strings live in the Fluent bundles of `cangie-i18n`. Add new strings in both English
   (`en-US`) and Simplified Chinese (`zh-CN`).
 - Write comments in a formal, neutral style, wrapped at 100 columns. Describe what the code does and
   why, not how it changed over time.

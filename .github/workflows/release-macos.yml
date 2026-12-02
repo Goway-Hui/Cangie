@@ -53,12 +53,12 @@ jobs:
         run: bash release/macos/configure-signing.sh
       - name: Configure build
         env:
-          WINC_UPDATE_PRIVATE_KEY: ${{ secrets.WINC_UPDATE_PRIVATE_KEY }}
+          CANGIE_UPDATE_PRIVATE_KEY: ${{ secrets.CANGIE_UPDATE_PRIVATE_KEY }}
         run: |
           node release/common/config.mjs --output "$RUNNER_TEMP/build-config.json"
       - name: Compile
         run: |
-          cargo build --release --locked --target "$TARGET" -p winc -p winc-pty
+          cargo build --release --locked --target "$TARGET" -p cangie -p cangie-pty
           cargo xtask icons "target/$TARGET/release/bundle/icons"
       # The remote servers for every host system ship in every package. The remote-servers and
       # windows-servers jobs build them once: the macOS ones need Apple's SDK, the Windows ones
@@ -71,7 +71,7 @@ jobs:
           path: target/remote-server
       # Artifacts do not keep file modes, and some packages copy the servers as they are.
       - name: Restore executable bits
-        run: chmod +x target/remote-server/winc-server-*
+        run: chmod +x target/remote-server/cangie-server-*
       - name: Bundle app
         # The external provider receives an ad-hoc app; local Apple signing is
         # completed here before either final container is assembled.
@@ -99,7 +99,7 @@ jobs:
         run: bash release/macos/package.sh sign-dmg "$TARGET"
       - name: Sign the update feed
         env:
-          WINC_UPDATE_PRIVATE_KEY: ${{ secrets.WINC_UPDATE_PRIVATE_KEY }}
+          CANGIE_UPDATE_PRIVATE_KEY: ${{ secrets.CANGIE_UPDATE_PRIVATE_KEY }}
         run: bash release/macos/package.sh appcast "$TARGET"
       - name: Verify DMG
         run: bash release/macos/package.sh verify "$TARGET"

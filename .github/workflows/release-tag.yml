@@ -30,7 +30,7 @@ jobs:
     name: Tag and dispatch
     # Only main of this repository is released: a manual run on another branch would tag and build
     # a commit that has not been merged, and a fork has no signing secrets.
-    if: github.repository == 'DEEIX-AI/Winc' && github.ref == 'refs/heads/main'
+    if: github.repository == 'DEEIX-AI/Cangie' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

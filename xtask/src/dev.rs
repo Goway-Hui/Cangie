@@ -23,78 +23,81 @@ struct Member {
 
 /// 各 crate 允许依赖的 workspace 内的包；未列出的 crate 不允许依赖任何内部包。
 ///
-/// 依赖只能指向更底层的 crate：`winc-backend`、`winc-emoji` 不依赖任何内部包，`winc-core` 只依赖
-/// `winc-emoji`；`winc-editor` 不依赖窗口与渲染，只有 `winc-app` 同时依赖编辑器与渲染层
+/// 依赖只能指向更底层的 crate：`cangie-backend`、`cangie-emoji` 不依赖任何内部包，`cangie-core` 只依赖
+/// `cangie-emoji`；`cangie-editor` 不依赖窗口与渲染，只有 `cangie-app` 同时依赖编辑器与渲染层
 /// （`cpui-render`，不是内部包）。
 /// 新增内部依赖时必须在此登记。
 const LAYERS: &[(&str, &[&str])] = &[
-    ("winc", &["winc-app"]),
+    ("cangie", &["cangie-app"]),
     (
-        "winc-app",
+        "cangie-app",
         &[
-            "winc-backend",
-            "winc-config",
-            "winc-core",
-            "winc-editor",
-            "winc-emoji",
-            "winc-i18n",
-            "winc-lsp",
-            "winc-preview",
-            "winc-pty",
-            "winc-search",
-            "winc-syntax",
-            "winc-typeset",
-            "winc-version",
-            "winc-vim",
+            "cangie-backend",
+            "cangie-config",
+            "cangie-core",
+            "cangie-editor",
+            "cangie-emoji",
+            "cangie-i18n",
+            "cangie-lsp",
+            "cangie-preview",
+            "cangie-pty",
+            "cangie-search",
+            "cangie-syntax",
+            "cangie-typeset",
+            "cangie-version",
+            "cangie-vim",
         ],
     ),
     (
-        "winc-editor",
+        "cangie-editor",
         &[
-            "winc-backend",
-            "winc-config",
-            "winc-core",
-            "winc-i18n",
+            "cangie-backend",
+            "cangie-config",
+            "cangie-core",
+            "cangie-i18n",
             // 编辑器使用协议位置、诊断和文档同步类型。
-            "winc-lsp",
-            "winc-preview",
-            "winc-search",
-            "winc-syntax",
+            "cangie-lsp",
+            "cangie-preview",
+            "cangie-search",
+            "cangie-syntax",
         ],
     ),
-    // `winc-typeset` 用 `winc-core` 判断哪些文字需要整形，与编辑区相同。
+    // `cangie-typeset` 用 `cangie-core` 判断哪些文字需要整形，与编辑区相同。
     (
-        "winc-typeset",
+        "cangie-typeset",
         &[
-            "winc-core",
-            "winc-emoji",
-            "winc-i18n",
-            "winc-preview",
-            "winc-syntax",
+            "cangie-core",
+            "cangie-emoji",
+            "cangie-i18n",
+            "cangie-preview",
+            "cangie-syntax",
         ],
     ),
-    ("winc-config", &["winc-backend", "winc-i18n", "winc-syntax"]),
-    ("winc-preview", &["winc-backend", "winc-i18n"]),
-    ("winc-syntax", &["winc-core"]),
-    ("winc-vim", &["winc-core"]),
-    ("winc-pty", &["winc-emoji", "winc-version"]),
-    ("winc-core", &["winc-emoji"]),
-    ("winc-search", &["winc-backend", "winc-core"]),
     (
-        "winc-server",
-        &["winc-backend", "winc-search", "winc-watch"],
+        "cangie-config",
+        &["cangie-backend", "cangie-i18n", "cangie-syntax"],
     ),
-    // 消息中的路径与服务进程用同一种写法（`host_path`）；`winc-config` 仅测试依赖。
-    ("winc-watch", &["winc-backend", "winc-config"]),
-    // `xtask` 编译语言定义时与 `winc-syntax` 共用规则数据的格式。
+    ("cangie-preview", &["cangie-backend", "cangie-i18n"]),
+    ("cangie-syntax", &["cangie-core"]),
+    ("cangie-vim", &["cangie-core"]),
+    ("cangie-pty", &["cangie-emoji", "cangie-version"]),
+    ("cangie-core", &["cangie-emoji"]),
+    ("cangie-search", &["cangie-backend", "cangie-core"]),
+    (
+        "cangie-server",
+        &["cangie-backend", "cangie-search", "cangie-watch"],
+    ),
+    // 消息中的路径与服务进程用同一种写法（`host_path`）；`cangie-config` 仅测试依赖。
+    ("cangie-watch", &["cangie-backend", "cangie-config"]),
+    // `xtask` 编译语言定义时与 `cangie-syntax` 共用规则数据的格式。
     (
         "xtask",
         &[
-            "winc-config",
-            "winc-preview",
-            "winc-syntax",
-            "winc-version",
-            "winc-vim",
+            "cangie-config",
+            "cangie-preview",
+            "cangie-syntax",
+            "cangie-version",
+            "cangie-vim",
         ],
     ),
 ];
@@ -206,7 +209,7 @@ fn layer_violations(members: &[Member]) -> Vec<String> {
 
 /// 读出 workspace 的成员：`crates/` 下的每个目录和 `xtask`。
 ///
-/// 依赖取每行第一个以 `winc-` 开头、且不同于包自身的标识符；写成 `名字.workspace = true` 或
+/// 依赖取每行第一个以 `cangie-` 开头、且不同于包自身的标识符；写成 `名字.workspace = true` 或
 /// `名字 = …` 都能识别。
 ///
 /// # Errors
@@ -235,7 +238,7 @@ fn members(root: &Path) -> Result<Vec<Member>, String> {
             .lines()
             .filter_map(|l| {
                 let key = l.split(['=', '.', ' ']).next()?.trim();
-                (key.starts_with("winc-") && key != name).then(|| key.to_owned())
+                (key.starts_with("cangie-") && key != name).then(|| key.to_owned())
             })
             .collect();
         members.push(Member { name, dir, deps });
@@ -447,7 +450,7 @@ pub fn tidy() -> Result<(), String> {
             .arg(exe)
             .output()
             .map_err(|e| format!("无法运行 nm：{e}"))?;
-        // 调试映射里每个目标文件一行：`… OSO /…/deps/winc-….rcgu.o`。
+        // 调试映射里每个目标文件一行：`… OSO /…/deps/cangie-….rcgu.o`。
         for line in String::from_utf8_lossy(&output.stdout).lines() {
             if let Some((_, path)) = line.split_once(" OSO ") {
                 referenced.insert(PathBuf::from(path.trim()));
@@ -473,7 +476,7 @@ pub fn tidy() -> Result<(), String> {
     Ok(())
 }
 
-/// 是否是可执行的普通文件（测试程序、`winc`）。
+/// 是否是可执行的普通文件（测试程序、`cangie`）。
 ///
 /// 目录、`.d` 依赖文件、库不算。
 fn is_executable(path: &Path) -> bool {

@@ -2,12 +2,12 @@
 
 use std::collections::HashMap;
 
+use cangie_syntax::dfa_format::{
+    self as format, KINDS, WORD, Writer, action, mode_flags, role, rule_flags,
+};
 use regex_automata::dfa::{Automaton, StartKind, dense};
 use regex_automata::util::syntax;
 use regex_automata::{Anchored, Input, MatchKind};
-use winc_syntax::dfa_format::{
-    self as format, KINDS, WORD, Writer, action, mode_flags, role, rule_flags,
-};
 
 use super::parse::{Def, Item, RuleDef};
 

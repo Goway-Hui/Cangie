@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./crates/winc-app/assets/icon.svg" alt="winc" width="128" />
+  <img src="./crates/cangie-app/assets/icon.svg" alt="cangie" width="128" />
 </p>
 
-<h1 align="center">Winc</h1>
+<h1 align="center">Cangie</h1>
 
 <p align="center">
   A lighter, faster, more comfortable desktop editor.
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://winc.si"><img alt="Website" src="https://img.shields.io/badge/Website-winc.si-black" /></a>
+  <a href="https://cangie.si"><img alt="Website" src="https://img.shields.io/badge/Website-cangie.si-black" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" /></a>
   <a href="https://github.com/DEEIX-AI/cpui"><img alt="Built with CPUI" src="https://img.shields.io/badge/Built%20with-CPUI-6e40c9" /></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-b7410e" />
@@ -21,16 +21,16 @@
 </p>
 
 <p align="center">
-  <a href="https://winc.si/downloads"><img alt="Download Winc" src="./.github/assets/download-en.svg" /></a>
+  <a href="https://cangie.si/downloads"><img alt="Download Cangie" src="./.github/assets/download-en.svg" /></a>
 </p>
 
 ## Overview
 
-winc is a desktop editor built with Rust and [CPUI](https://github.com/DEEIX-AI/cpui), our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.
+cangie is a desktop editor built with Rust and [CPUI](https://github.com/DEEIX-AI/cpui), our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.
 
-Winc is pronounced /wɪŋk/, like *wink*. 
+Cangie is pronounced /wɪŋk/, like *wink*. 
 
-A blink takes 100–400 ms; Winc goes from a cold start to its first frame in 95 ms, ready in the wink of an eye.
+A blink takes 100–400 ms; Cangie goes from a cold start to its first frame in 95 ms, ready in the wink of an eye.
 
 | Measure | Result |
 | --- | --- |
@@ -52,7 +52,7 @@ Measured on macOS; results vary with hardware and system load.
 | Preview | Markdown with math and Mermaid diagrams, images, SVG, PDF and LaTeX (macOS and Windows), Word documents, and spreadsheets, with the source one click away |
 | Git | Side-by-side diffs with word-level highlights, all uncommitted changes in one tab, staging by hunk, committing selected lines, push, a commit graph, and blame |
 | Project | A file tree, quick open, and project search that follows `.gitignore`, in the sidebar or a dialog, with results as a list or a tree |
-| Terminal | An integrated terminal with split panes and tab groups that loads project Python environments automatically; save run configurations in `.winc/run.json`, or run the current Python or shell script in the terminal |
+| Terminal | An integrated terminal with split panes and tab groups that loads project Python environments automatically; save run configurations in `.cangie/run.json`, or run the current Python or shell script in the terminal |
 | Remote | Experimental SSH remote: edit, search, format, use Git, and open terminals in folders on Linux, macOS and Windows hosts; on Windows, open folders in WSL distributions |
 | Interface | Sixteen built-in light and dark themes, your own themes from JSON files, and a complete interface in English and Simplified Chinese |
 | Modules | Git, the terminal, and SSH remote can each be turned off; the start page sets up appearance, theme, language, and modules on first launch |
@@ -70,52 +70,52 @@ Image, SVG, and PDF previews zoom with Ctrl (⌘ on macOS) and the wheel, a pinc
 | Linux | x86_64 or ARM64, glibc 2.28 or later, X11 or Wayland | AppImage, deb, rpm, Arch repository |
 | Windows | Windows 10 1809 or later, x86_64 or ARM64 | NSIS, MSI, portable ZIP, winget, Scoop |
 
-Download winc from [winc.si](https://winc.si/downloads); every version is on [GitHub Releases](https://github.com/DEEIX-AI/Winc/releases). winc is developed and tested mainly on macOS.
+Download cangie from [cangie.si](https://cangie.si/downloads); every version is on [GitHub Releases](https://github.com/DEEIX-AI/Cangie/releases). cangie is developed and tested mainly on macOS.
 
-On Windows, winc is also available through winget and Scoop. winget installs update in the app; Scoop installs update with `scoop update winc`.
+On Windows, cangie is also available through winget and Scoop. winget installs update in the app; Scoop installs update with `scoop update cangie`.
 
 ```powershell
-winget install DEEIX-AI.Winc
-scoop bucket add extras; scoop install extras/winc
+winget install DEEIX-AI.Cangie
+scoop bucket add extras; scoop install extras/cangie
 ```
 
-On Arch Linux and Arch-based distributions such as CachyOS and Omarchy (x86_64), install winc from the official repository; it then updates with `sudo pacman -Syu`.
+On Arch Linux and Arch-based distributions such as CachyOS and Omarchy (x86_64), install cangie from the official repository; it then updates with `sudo pacman -Syu`.
 
 ```bash
-sudo pacman -S winc
+sudo pacman -S cangie
 ```
 
-To use the signed winc repository instead, run this command. It adds the repository ahead of the others so that pacman installs and updates winc from it; running it again reorders an earlier setup.
+To use the signed cangie repository instead, run this command. It adds the repository ahead of the others so that pacman installs and updates cangie from it; running it again reorders an earlier setup.
 
 ```bash
-curl --proto '=https' --tlsv1.2 -fLO https://winc.si/releases/arch/install-arch.sh && sudo bash install-arch.sh
+curl --proto '=https' --tlsv1.2 -fLO https://cangie.si/releases/arch/install-arch.sh && sudo bash install-arch.sh
 ```
 
-The portable ZIP keeps settings and state in the `data` folder beside `winc.exe`. Without that folder, they are kept in the user profile.
+The portable ZIP keeps settings and state in the `data` folder beside `cangie.exe`. Without that folder, they are kept in the user profile.
 
 ## Command Line
 
 ```bash
-winc .                  # open the current folder
-winc file.rs:12:5       # open a file at a line and column
-winc --wait file        # wait until the tab closes, for example as the Git editor
-cargo build 2>&1 | winc -   # read standard input
+cangie .                  # open the current folder
+cangie file.rs:12:5       # open a file at a line and column
+cangie --wait file        # wait until the tab closes, for example as the Git editor
+cargo build 2>&1 | cangie -   # read standard input
 ```
 
-The Windows installers, winget, Scoop, and the deb, rpm, and Arch packages put `winc` on `PATH`; the portable ZIP does not. On macOS, choose **Winc → Install winc Command…** in the menu bar or run **Shell Command: Install winc Command** from the command palette; for the AppImage, use the command palette.
+The Windows installers, winget, Scoop, and the deb, rpm, and Arch packages put `cangie` on `PATH`; the portable ZIP does not. On macOS, choose **Cangie → Install cangie Command…** in the menu bar or run **Shell Command: Install cangie Command** from the command palette; for the AppImage, use the command palette.
 
-On macOS the app is launched by the system and does not inherit the environment of your shell. Run `winc --new-instance` to keep it.
+On macOS the app is launched by the system and does not inherit the environment of your shell. Run `cangie --new-instance` to keep it.
 
 ## Building from Source
 
-winc builds with Rust 1.99.1; `rust-toolchain.toml` selects the toolchain automatically.
+cangie builds with Rust 1.99.1; `rust-toolchain.toml` selects the toolchain automatically.
 
 ```bash
 cargo run --release                 # build and run
 cargo run --release -- <path>       # open a file or folder
 ```
 
-For versioning, signing configuration and release workflows, see [Releasing winc](release/README.md).
+For versioning, signing configuration and release workflows, see [Releasing cangie](release/README.md).
 
 ## Development
 
@@ -135,21 +135,21 @@ The workspace is split into crates by responsibility:
 
 | Crate | Responsibility |
 | --- | --- |
-| `winc-core` | Text, editing, undo, and diffing, independent of the interface |
-| `winc-syntax` | Syntax highlighting: language definitions compiled ahead of time into DFA tables |
-| `winc-editor` | Editor logic: documents, file tree, search, Git, and formatting |
-| `winc-vim` | Vim mode without the interface: key notation, the command table, parsing, and evaluation |
-| `winc-backend` | File system access for local paths and for paths on remote hosts |
-| `winc-server` | The server process that runs on a remote host and serves file operations over SSH |
-| `winc-watch` | Watches folders on the machine that holds them (WSL distributions, remote hosts) |
-| `winc-preview` | Previews for images, SVG, Markdown, PDF, Word documents, and spreadsheets |
-| `winc-typeset` | Layout for the Markdown preview |
-| `winc-pty` | Terminal emulation and the pseudo-terminal helper process |
-| `winc-config` | Configuration and state files |
-| `winc-i18n` | Interface strings (Fluent bundles) |
-| `winc-version` | The product version, read from the `VERSION` file |
-| `winc-app` | The application: windows, events, and views |
-| `winc` | The executable's entry point, which only calls into `winc-app` |
+| `cangie-core` | Text, editing, undo, and diffing, independent of the interface |
+| `cangie-syntax` | Syntax highlighting: language definitions compiled ahead of time into DFA tables |
+| `cangie-editor` | Editor logic: documents, file tree, search, Git, and formatting |
+| `cangie-vim` | Vim mode without the interface: key notation, the command table, parsing, and evaluation |
+| `cangie-backend` | File system access for local paths and for paths on remote hosts |
+| `cangie-server` | The server process that runs on a remote host and serves file operations over SSH |
+| `cangie-watch` | Watches folders on the machine that holds them (WSL distributions, remote hosts) |
+| `cangie-preview` | Previews for images, SVG, Markdown, PDF, Word documents, and spreadsheets |
+| `cangie-typeset` | Layout for the Markdown preview |
+| `cangie-pty` | Terminal emulation and the pseudo-terminal helper process |
+| `cangie-config` | Configuration and state files |
+| `cangie-i18n` | Interface strings (Fluent bundles) |
+| `cangie-version` | The product version, read from the `VERSION` file |
+| `cangie-app` | The application: windows, events, and views |
+| `cangie` | The executable's entry point, which only calls into `cangie-app` |
 | `xtask` | Development automation: tests, benchmarks, and packaging |
 
 ## Contributing
@@ -158,11 +158,11 @@ Contributions are welcome. Please read [CONTRIBUTING.md](.github/CONTRIBUTING.md
 
 ## Partnership and Sponsorship
 
-To partner with or sponsor Winc, write to [support@deeix.com](mailto:support@deeix.com).
+To partner with or sponsor Cangie, write to [support@deeix.com](mailto:support@deeix.com).
 
 ## Contact
 
-- Website: [winc.si](https://winc.si)
+- Website: [cangie.si](https://cangie.si)
 - Email: [support@deeix.com](mailto:support@deeix.com)
 - Telegram: [t.me/deeix_chat](https://t.me/deeix_chat)
 - QQ group: 260867503
@@ -179,4 +179,4 @@ To partner with or sponsor Winc, write to [support@deeix.com](mailto:support@dee
 
 ## License
 
-winc is licensed under the [GNU General Public License, version 3](LICENSE) or (at your option) any later version. Versions before 0.2.0 were released under the Apache License, Version 2.0. See [NOTICE](NOTICE).
+cangie is licensed under the [GNU General Public License, version 3](LICENSE) or (at your option) any later version. Versions before 0.2.0 were released under the Apache License, Version 2.0. See [NOTICE](NOTICE).

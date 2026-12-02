@@ -1,17 +1,17 @@
 name: Bug report
-description: Report a reproducible defect in winc.
+description: Report a reproducible defect in cangie.
 title: "[Bug]: "
 type: Bug
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a bug. For security vulnerabilities, do not open a public issue. Email support@winc.si instead.
+        Thanks for reporting a bug. For security vulnerabilities, do not open a public issue. Email support@cangie.si instead.
   - type: dropdown
     id: area
     attributes:
       label: Area
-      description: The part of winc where the problem appears.
+      description: The part of cangie where the problem appears.
       options:
         - Editor
         - Vim mode
@@ -51,12 +51,12 @@ body:
     attributes:
       label: Version and system information
       description: >-
-        In winc, open Settings → About and click the version number to copy this information,
-        then paste it here. If winc cannot start, enter the version (`winc --version`), the system
+        In cangie, open Settings → About and click the version number to copy this information,
+        then paste it here. If cangie cannot start, enter the version (`cangie --version`), the system
         version and, on Linux, the desktop environment and whether it uses Wayland or X11. For SSH
         remote or WSL problems, also name the system of the remote host or the distribution.
       placeholder: |
-        Winc 0.1.970 (arm64)
+        Cangie 0.1.970 (arm64)
         macOS 15.1 (24B83)
     validations:
       required: true
@@ -64,7 +64,7 @@ body:
     id: package
     attributes:
       label: Package
-      description: How winc was installed. Needed for install and update problems.
+      description: How cangie was installed. Needed for install and update problems.
       options:
         - macOS disk image
         - Linux AppImage
@@ -99,9 +99,9 @@ body:
       label: Screenshots or logs
       description: >-
         Optional. Drag and drop files here. Remove private data. After a crash, please attach
-        crash.log from ~/Library/Application Support/winc on macOS, %LOCALAPPDATA%\winc on Windows
-        (the data folder beside winc.exe for the portable ZIP), or ~/.local/state/winc on Linux
-        ($XDG_STATE_HOME/winc when that variable is set).
+        crash.log from ~/Library/Application Support/cangie on macOS, %LOCALAPPDATA%\cangie on Windows
+        (the data folder beside cangie.exe for the portable ZIP), or ~/.local/state/cangie on Linux
+        ($XDG_STATE_HOME/cangie when that variable is set).
     validations:
       required: false
   - type: checkboxes

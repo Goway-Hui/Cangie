@@ -10,14 +10,14 @@
     },
     {
       "name": "clean",
-      "command": "mkdir -p /tmp/winc-clean && HOME=/tmp/winc-clean ./target/debug/winc --new-instance",
+      "command": "mkdir -p /tmp/cangie-clean && HOME=/tmp/cangie-clean ./target/debug/cangie --new-instance",
       "args": [],
       "cwd": ".",
       "env": {}
     },
     {
       "name": "run SSH",
-      "command": "WINC_SERVER_DIR=target/remote-server cargo run --release -- --new-instance",
+      "command": "CANGIE_SERVER_DIR=target/remote-server cargo run --release -- --new-instance",
       "args": [],
       "cwd": ".",
       "env": {}

@@ -17,25 +17,25 @@ if ($config.version -ne $version) { throw 'build configuration does not match th
 $release = "$root/target/$Target/release"
 $bundle = "$release/bundle"
 $stage = "$bundle/stage"
-$stem = "Winc-$version-$($targetInfo.Platform)"
+$stem = "Cangie-$version-$($targetInfo.Platform)"
 New-Item -ItemType Directory -Force $stage | Out-Null
-foreach ($name in @('winc.exe', 'winc-pty.exe', 'conpty.dll', 'OpenConsole.exe')) {
+foreach ($name in @('cangie.exe', 'cangie-pty.exe', 'conpty.dll', 'OpenConsole.exe')) {
     if (-not (Test-Path "$release/$name")) { throw "missing $name" }
     Copy-Item "$release/$name" "$stage/$name" -Force
 }
 Copy-Item "$root/LICENSE", "$root/NOTICE", "$bundle/icons/winc.ico" $stage -Force
-# WSL runs bin/winc with sh, which rejects CRLF line endings however the source was checked out.
+# WSL runs bin/cangie with sh, which rejects CRLF line endings however the source was checked out.
 New-Item -ItemType Directory -Force "$stage/bin" | Out-Null
-$launcher = [IO.File]::ReadAllText("$PSScriptRoot/winc").Replace("`r`n", "`n")
-[IO.File]::WriteAllText("$stage/bin/winc", $launcher, (New-Object Text.UTF8Encoding $false))
-Copy-Item "$PSScriptRoot/winc.cmd" "$stage/bin/winc.cmd" -Force
+$launcher = [IO.File]::ReadAllText("$PSScriptRoot/cangie").Replace("`r`n", "`n")
+[IO.File]::WriteAllText("$stage/bin/cangie", $launcher, (New-Object Text.UTF8Encoding $false))
+Copy-Item "$PSScriptRoot/cangie.cmd" "$stage/bin/cangie.cmd" -Force
 Copy-Item "$PSScriptRoot/path.ps1" $stage -Force
 # Document icons for the file types, one per group of types (see installer.nsi).
 New-Item -ItemType Directory -Force "$stage/icons" | Out-Null
 Copy-Item "$PSScriptRoot/icons/*.ico" "$stage/icons" -Force
-Copy-Item "$root/target/$($targetInfo.WatchTarget)/release/winc-watch" $stage -Force
+Copy-Item "$root/target/$($targetInfo.WatchTarget)/release/cangie-watch" $stage -Force
 # The remote server for each host system, uploaded to hosts on connection.
-$servers = @('winc-server-Linux-x86_64', 'winc-server-Linux-aarch64', 'winc-server-Darwin-arm64', 'winc-server-Darwin-x86_64', 'winc-server-Windows-x86_64', 'winc-server-Windows-aarch64')
+$servers = @('cangie-server-Linux-x86_64', 'cangie-server-Linux-aarch64', 'cangie-server-Darwin-arm64', 'cangie-server-Darwin-x86_64', 'cangie-server-Windows-x86_64', 'cangie-server-Windows-aarch64')
 foreach ($name in $servers) {
     if (-not (Test-Path "$root/target/remote-server/$name")) { throw "missing $name" }
     Copy-Item "$root/target/remote-server/$name" $stage -Force
@@ -43,18 +43,18 @@ foreach ($name in $servers) {
 if ($Phase -eq 'portable') {
     $portable = "$bundle/portable"
     New-Item -ItemType Directory -Force $portable | Out-Null
-    # A data folder beside winc.exe keeps settings and state out of the user profile; the readme
+    # A data folder beside cangie.exe keeps settings and state out of the user profile; the readme
     # inside also keeps Compress-Archive from dropping the folder as empty.
     New-Item -ItemType Directory -Force "$stage/data" | Out-Null
     Copy-Item "$PSScriptRoot/portable-data-readme.txt" "$stage/data/README.txt" -Force
     # Enumerate the files: installer markers never enter a portable archive.
-    Compress-Archive -Path "$stage/winc.exe", "$stage/winc-pty.exe", "$stage/conpty.dll", "$stage/OpenConsole.exe", "$stage/winc-watch", "$stage/winc-server-Linux-x86_64", "$stage/winc-server-Linux-aarch64", "$stage/winc-server-Darwin-arm64", "$stage/winc-server-Darwin-x86_64", "$stage/winc-server-Windows-x86_64", "$stage/winc-server-Windows-aarch64", "$stage/bin", "$stage/data", "$stage/LICENSE", "$stage/NOTICE", "$stage/winc.ico" -DestinationPath "$portable/$stem-portable.zip" -Force
+    Compress-Archive -Path "$stage/cangie.exe", "$stage/cangie-pty.exe", "$stage/conpty.dll", "$stage/OpenConsole.exe", "$stage/cangie-watch", "$stage/cangie-server-Linux-x86_64", "$stage/cangie-server-Linux-aarch64", "$stage/cangie-server-Darwin-arm64", "$stage/cangie-server-Darwin-x86_64", "$stage/cangie-server-Windows-x86_64", "$stage/cangie-server-Windows-aarch64", "$stage/bin", "$stage/data", "$stage/LICENSE", "$stage/NOTICE", "$stage/winc.ico" -DestinationPath "$portable/$stem-portable.zip" -Force
     return
 }
 
 New-Item -ItemType Directory -Force "$stage/nsis", "$stage/msi", "$bundle/nsis", "$bundle/msi" | Out-Null
-[IO.File]::WriteAllText("$stage/nsis/winc-installation", "nsis`n")
-[IO.File]::WriteAllText("$stage/msi/winc-installation", "msi`n")
+[IO.File]::WriteAllText("$stage/nsis/cangie-installation", "nsis`n")
+[IO.File]::WriteAllText("$stage/msi/cangie-installation", "msi`n")
 $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
 $wix = "${env:ProgramFiles(x86)}\WiX Toolset v3.14\bin"
 if (-not (Test-Path $makensis) -or -not (Test-Path "$wix/candle.exe")) { throw 'NSIS 3.11 and WiX 3.14.1 are required' }

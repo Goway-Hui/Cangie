@@ -1,7 +1,7 @@
 //! 应用内更新用的 Sparkle：下载固定版本、校验、放进应用包，以及 `Info.plist` 里的更新配置。
 //!
 //! 发布包按 [`VERSION`] 和 `SHA256` 固定，下载到 `target/sparkle/<版本>/`，校验不通过时不解压。
-//! 更新通道和公钥取自环境变量 `WINC_UPDATE_CHANNELS`、`WINC_UPDATE_PUBLIC_KEY`；两者缺一时
+//! 更新通道和公钥取自环境变量 `CANGIE_UPDATE_CHANNELS`、`CANGIE_UPDATE_PUBLIC_KEY`；两者缺一时
 //! 应用不检查更新，应用包中仍然包含框架。
 
 use std::path::{Path, PathBuf};
@@ -91,7 +91,7 @@ pub struct UpdateConfig {
 }
 
 impl UpdateConfig {
-    /// 创建从环境变量 `WINC_UPDATE_CHANNELS`、`WINC_UPDATE_PUBLIC_KEY` 读到的更新配置。
+    /// 创建从环境变量 `CANGIE_UPDATE_CHANNELS`、`CANGIE_UPDATE_PUBLIC_KEY` 读到的更新配置。
     ///
     /// 变量未设置时对应项为空。
     pub fn load() -> UpdateConfig {
@@ -111,14 +111,14 @@ impl UpdateConfig {
                     .unwrap_or_default()
             })
         };
-        let channels = value("WINC_UPDATE_CHANNELS")
+        let channels = value("CANGIE_UPDATE_CHANNELS")
             .split_whitespace()
             .filter_map(|pair| pair.split_once('='))
             .map(|(name, base)| (name.to_owned(), base.trim_end_matches('/').to_owned()))
             .collect();
         UpdateConfig {
             channels,
-            public_key: value("WINC_UPDATE_PUBLIC_KEY"),
+            public_key: value("CANGIE_UPDATE_PUBLIC_KEY"),
         }
     }
 
