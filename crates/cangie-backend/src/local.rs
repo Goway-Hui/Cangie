@@ -107,8 +107,8 @@ pub fn create_temporary(
     use std::hash::{BuildHasher, RandomState};
     use std::io::ErrorKind;
 
-    /// 临时文件名里 `name` 最多占的字节数：255 减去前后加上的 27 字节。
-    const NAME_BYTES: usize = 255 - 27;
+    /// 临时文件名里 `name` 最多占的字节数：255 减去前后加上的 29 字节（`.` + `.cangie-` + 16 位十六进制 + `.tmp`）。
+    const NAME_BYTES: usize = 255 - 29;
 
     let mut options = std::fs::OpenOptions::new();
     options.write(true).create_new(true);

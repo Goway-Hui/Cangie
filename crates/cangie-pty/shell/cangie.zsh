@@ -14,7 +14,7 @@ _winc_urlencode() {
 }
 
 if [[ $_winc_remote_open == 1 && -n $_winc_nonce ]]; then
-  builtin source -- "$_winc_dir/../winc-open.sh"
+  builtin source -- "$_winc_dir/../cangie-open.sh"
 fi
 
 _winc_precmd() {

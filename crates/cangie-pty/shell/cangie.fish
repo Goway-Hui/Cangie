@@ -3,26 +3,26 @@
 # winc 通过 `XDG_DATA_DIRS` 注册 `vendor_conf.d` 脚本，启动前按需生成本文件。
 
 # 恢复原有的 `XDG_DATA_DIRS`，子进程不继承 winc 的脚本目录。
-if set -q WINC_XDG_DATA_DIRS
-    set -gx XDG_DATA_DIRS $WINC_XDG_DATA_DIRS
-    set -e WINC_XDG_DATA_DIRS
+if set -q CANGIE_XDG_DATA_DIRS
+    set -gx XDG_DATA_DIRS $CANGIE_XDG_DATA_DIRS
+    set -e CANGIE_XDG_DATA_DIRS
 else
     set -e XDG_DATA_DIRS
 end
 # 命令行报告附带的随机数，保存在未导出的变量中，供 OSC 133 验证。
-set -g __winc_nonce "$WINC_NONCE"
-set -l remote_open "$WINC_REMOTE_OPEN"
-set -e WINC_NONCE WINC_REMOTE_OPEN
-# `WINC_PYTHON=0` 时不加载启动目录中的 Python 环境：用户没有允许这个目录。
-set -g __winc_python "$WINC_PYTHON"
-set -e WINC_PYTHON
+set -g __winc_nonce "$CANGIE_NONCE"
+set -l remote_open "$CANGIE_REMOTE_OPEN"
+set -e CANGIE_NONCE CANGIE_REMOTE_OPEN
+# `CANGIE_PYTHON=0` 时不加载启动目录中的 Python 环境：用户没有允许这个目录。
+set -g __winc_python "$CANGIE_PYTHON"
+set -e CANGIE_PYTHON
 
 status is-interactive; or exit
 set -q __winc_hooked; and exit
 set -g __winc_hooked 1
 # 记录启动目录，用户配置中的 `cd` 不改变项目环境的选择。
 set -g __winc_python_root "$PWD"
-set -g __winc_python_script (string replace -r '/fish/fish/vendor_conf.d/winc.fish$' '/python.fish' -- (status filename))
+set -g __winc_python_script (string replace -r '/fish/fish/vendor_conf.d/cangie.fish$' '/python.fish' -- (status filename))
 
 # 解析路径依赖 fish 3.5 起提供的 `path`；更早的版本不定义 `winc`。
 if test "$remote_open" = 1; and test -n "$__winc_nonce"; and builtin -q path
@@ -45,9 +45,9 @@ if test "$remote_open" = 1; and test -n "$__winc_nonce"; and builtin -q path
     end
 
     # 解析路径和行列号，通过终端发送打开请求。
-    function winc
+    function cangie
         if test (count $argv) -eq 0
-            printf '%s\n' 'Usage: winc <path[:line[:col]]> ...'
+            printf '%s\n' 'Usage: cangie <path[:line[:col]]> ...'
             return 0
         end
         set -l code 0
@@ -55,7 +55,7 @@ if test "$remote_open" = 1; and test -n "$__winc_nonce"; and builtin -q path
         for arg in $argv
             # 控制字符会混入 OSC 序列；引号中的 `~` 未经 shell 展开，按主目录处理。
             if test -z "$arg"; or string match -rq "$control" -- "$arg"
-                printf 'winc: invalid path\n' >&2
+                printf 'cangie: invalid path\n' >&2
                 set code 1
                 continue
             end
@@ -95,7 +95,7 @@ if test "$remote_open" = 1; and test -n "$__winc_nonce"; and builtin -q path
                 set line 0
                 set col 0
             else if string match -q '*/' -- "$target"
-                printf 'winc: no such directory: %s\n' "$arg" >&2
+                printf 'cangie: no such directory: %s\n' "$arg" >&2
                 set code 1
                 continue
             end
@@ -103,13 +103,13 @@ if test "$remote_open" = 1; and test -n "$__winc_nonce"; and builtin -q path
             # 符号链接解析后的路径同样不能含控制字符。
             set -l resolved (builtin path resolve -Z -- "$target" | string split0)
             if test -z "$resolved"; or string match -rq "$control" -- "$resolved"
-                printf 'winc: invalid path\n' >&2
+                printf 'cangie: invalid path\n' >&2
                 set code 1
                 continue
             end
 
             # 写入 `/dev/tty`：标准输出被重定向时请求仍发给终端。
-            printf '\e]777;winc-open;nonce=%s;%s;%s;%s;%s\a' \
+            printf '\e]777;cangie-open;nonce=%s;%s;%s;%s;%s\a' \
                 "$__winc_nonce" "$kind" "$line" "$col" (string escape --style=url -- "$resolved") >/dev/tty; or set code 1
         end
         return "$code"

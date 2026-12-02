@@ -7,6 +7,10 @@ fn format_settings_add_a_language_and_pick_a_tool() {
     let (mut app, dir) = format_settings_app("settings-add-language", false);
     app.open_settings();
     app.settings_show_page(SettingsPage::Format);
+    let layout = app.settings_layout();
+    let row = layout.row(Setting::AddLanguage).unwrap().row;
+    let top = row.y - layout.body.y + app.settings.scroll;
+    app.settings.scroll = top.clamp(0.0, layout.max_scroll());
     paint(&mut app);
 
     // 「添加语言…」弹出尚未列出的语言，有预设工具的排在前面。

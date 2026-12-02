@@ -722,14 +722,16 @@ mod tests {
         let (step, _) = run(b"cangie:os=Windows_NT cangie:ps; sh -s -- '' 'Linux-x86_64'\r\n");
         assert!(matches!(step, Step::Windows(Shell::Cmd)));
         // PowerShell：两个参数各一行。
-        let (step, _) = run(b"cangie:os=%OS%\r\nwinc:ps\r\n");
+        let (step, _) = run(b"cangie:os=%OS%\r\ncangie:ps\r\n");
         assert!(matches!(step, Step::Windows(Shell::PowerShell)));
         // POSIX shell：原样输出一行，接着是脚本的输出；脚本先经标准输入送出。
-        let (step, sent) = run(b"cangie:os=%OS% cangie:ps\nwinc:host Linux-x86_64\nwinc:ready\n");
+        let (step, sent) =
+            run(b"cangie:os=%OS% cangie:ps\ncangie:host Linux-x86_64\ncangie:ready\n");
         assert!(matches!(step, Step::Ready(Host::Unix)));
         assert_eq!(sent, [SCRIPT.as_bytes(), b"\n"].concat());
         // Git Bash 等：脚本把系统名归为 Windows，登录 shell 是 POSIX shell。
-        let (step, _) = run(b"cangie:os=%OS% cangie:ps\nwinc:host Windows-x86_64\nwinc:ready\n");
+        let (step, _) =
+            run(b"cangie:os=%OS% cangie:ps\ncangie:host Windows-x86_64\ncangie:ready\n");
         assert!(matches!(step, Step::Ready(Host::Windows(Shell::Posix))));
     }
 
@@ -791,12 +793,12 @@ mod tests {
 
     #[test]
     fn output_before_the_script_is_skipped_up_to_a_limit() {
-        let mut input: &[u8] = b"Welcome!\nwinc is here\nwinc:ready\nrest";
+        let mut input: &[u8] = b"Welcome!\ncangie is here\ncangie:ready\nrest";
         assert_eq!(read_line(&mut input).unwrap().as_deref(), Some("ready"));
         assert_eq!(input, b"rest");
 
         let mut noise = vec![b'x'; PREAMBLE_MAX];
-        noise.extend_from_slice(b"\nwinc:ready\n");
+        noise.extend_from_slice(b"\ncangie:ready\n");
         assert_eq!(read_line(&mut noise.as_slice()).unwrap(), None);
         assert_eq!(read_line(&mut b"".as_slice()).unwrap(), None);
     }
@@ -812,11 +814,11 @@ mod tests {
         };
         assert!(matches!(run(b"cangie:ready\n"), (Step::Ready(_), sent) if sent.is_empty()));
         assert!(matches!(
-            run(b"cangie:need Linux-x86_64\nwinc:ready\n"),
+            run(b"cangie:need Linux-x86_64\ncangie:ready\n"),
             (Step::Ready(_), sent) if sent == [0; 7]
         ));
         assert!(matches!(
-            run(b"cangie:need Linux-x86_64\nwinc:failed\n"),
+            run(b"cangie:need Linux-x86_64\ncangie:failed\n"),
             (Step::Ended, _)
         ));
         assert!(matches!(
@@ -838,11 +840,11 @@ mod tests {
         };
         assert_eq!(stages(b"cangie:ready\n"), [Stage::Starting]);
         assert_eq!(
-            stages(b"cangie:need Linux-x86_64\nwinc:ready\n"),
+            stages(b"cangie:need Linux-x86_64\ncangie:ready\n"),
             [Stage::Uploading, Stage::Starting]
         );
         assert_eq!(
-            stages(b"cangie:need Linux-x86_64\nwinc:failed\n"),
+            stages(b"cangie:need Linux-x86_64\ncangie:failed\n"),
             [Stage::Uploading]
         );
         assert!(stages(b"cangie:unsupported SunOS-sun4v\n").is_empty());

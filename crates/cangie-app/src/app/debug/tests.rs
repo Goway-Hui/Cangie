@@ -20,6 +20,7 @@ fn test_app_with_file(name: &str) -> (PathBuf, PathBuf, DocumentId, App) {
     let index = editor.open(&path);
     editor.active = Some(index);
     let id = editor.documents[index].id;
+    let path = editor.documents[index].path.clone().unwrap_or(path);
     let config = Config::default();
     let fonts = cpui_render::FontSystem::new(&crate::app::font_set(&config)).unwrap();
     let themes = std::sync::Arc::new(crate::theme::Themes::built_in());

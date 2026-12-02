@@ -122,8 +122,8 @@ fn the_program_name_drops_the_directory_and_extension() {
 
 #[test]
 fn remote_shells_come_from_what_the_host_reports() {
-    let output = "motd line\nwinc-login:/usr/bin/fish\nwinc-shell:/usr/bin/fish\n\
-                  cangie-shell:/bin/bash\nwinc-shell:/bin/sh\nwinc-shell:/usr/local/bin/zsh\n";
+    let output = "motd line\ncangie-login:/usr/bin/fish\ncangie-shell:/usr/bin/fish\n\
+                  cangie-shell:/bin/bash\ncangie-shell:/bin/sh\ncangie-shell:/usr/local/bin/zsh\n";
     let shells = remote_shells(output);
     // 登录 shell 排在最前，其余按固定顺序；`sh` 不列出。
     assert_eq!(names(&shells), ["fish", "zsh", "bash"]);

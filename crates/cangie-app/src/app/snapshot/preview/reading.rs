@@ -141,12 +141,12 @@ fn the_first_launch_after_an_update_offers_the_release_notes() {
     // 比当前版本新（换回了旧版本）。
     assert!(launch(true, Some("9999.0.0")).notices.is_empty());
     // 从旧版本更新而来：提示更新日志，不显示「首次设置」。
-    let app = launch(true, Some("0.0.1"));
+    let app = launch(true, Some("0.0.0"));
     assert!(!app.state.setup_pending);
     assert!(app.notices.text().unwrap().contains(current));
     assert!(matches!(
         &app.notices.action().cloned(),
-        Some(NoticeAction::ReleaseNotes(Some(previous))) if previous == "0.0.1"
+        Some(NoticeAction::ReleaseNotes(Some(previous))) if previous == "0.0.0"
     ));
     // 上次运行的版本不记录版本号。
     assert!(matches!(
@@ -157,7 +157,7 @@ fn the_first_launch_after_an_update_offers_the_release_notes() {
     // 启动时右上角已有别的提示（例如正在连接远端主机）：更新提示与该提示同时显示，排在上方。
     let mut app = blank_app(false);
     app.state.recent = vec![PathBuf::from("/项目")];
-    app.state.version = Some("0.0.1".into());
+    app.state.version = Some("0.0.0".into());
     app.note_version();
     let connect = crate::app::NoticeKey::Connect;
     app.pin_notice(connect, "正在连接", NoticeAction::CancelConnect);
@@ -165,7 +165,7 @@ fn the_first_launch_after_an_update_offers_the_release_notes() {
     assert!(app.notices.shows(connect));
     assert!(matches!(
         &app.notices.action().cloned(),
-        Some(NoticeAction::ReleaseNotes(Some(previous))) if previous == "0.0.1"
+        Some(NoticeAction::ReleaseNotes(Some(previous))) if previous == "0.0.0"
     ));
 }
 
