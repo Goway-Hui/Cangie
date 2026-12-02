@@ -113,6 +113,8 @@ impl App {
             client.extend(self.window_control_rects().map(|(r, _)| r));
         }
         client.extend(self.tab_bar_controls());
+        client.extend(self.hits.top_run_menu);
+        client.extend(self.hits.top_run_play);
         client.extend(self.background_tab_controls());
         client.extend(self.pane_divider_grips());
         client.extend(self.sidebar_tabs().iter().map(|(r, _)| *r));
@@ -300,6 +302,8 @@ impl App {
             Target::SidebarButton => Hover::SidebarButton,
             Target::NewTab => Hover::NewTab,
             Target::TabList => Hover::TabList,
+            Target::TopRunMenu => Hover::TopRunMenu,
+            Target::TopRunPlay => Hover::TopRunPlay,
             Target::Preview(mode) => Hover::Preview(mode),
             Target::Browser => Hover::Browser,
             Target::RunFile => Hover::RunFile,
@@ -562,6 +566,12 @@ impl App {
         }
         if self.tabs.list.is_some_and(|r| r.contains(x, y)) {
             return Target::TabList;
+        }
+        if self.hits.top_run_menu.is_some_and(|r| r.contains(x, y)) {
+            return Target::TopRunMenu;
+        }
+        if self.hits.top_run_play.is_some_and(|r| r.contains(x, y)) {
+            return Target::TopRunPlay;
         }
         // 切换到不可预览的文件后，三段切换收起的动画过程中不响应点击。
         if l.preview.contains(x, y) && self.editor.active().is_some_and(|d| d.can_preview()) {
@@ -1362,6 +1372,10 @@ pub(super) enum Target {
     NewTab,
     /// 标签栏无法容纳全部标签时显示在最右端的「⌄」。
     TabList,
+    /// 顶栏右端运行配置的下拉按钮。
+    TopRunMenu,
+    /// 顶栏右端的运行按钮。
+    TopRunPlay,
     /// 标签栏右端「源代码 / 分栏 / 预览」三段切换中的一段。
     Preview(cangie_editor::PreviewMode),
     /// 标签栏右端「在浏览器中打开」。

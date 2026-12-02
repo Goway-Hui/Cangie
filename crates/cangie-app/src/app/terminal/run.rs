@@ -244,7 +244,9 @@ pub(crate) fn debug_trust_key(root: &Path, config: &RunConfig) -> PathBuf {
 }
 
 impl App {
-    /// 在后台重新读取当前目录的运行配置；终端模块关着或没有打开目录时清空。
+    /// 在后台重新读取当前目录的运行配置；没有打开目录时清空。
+    ///
+    /// 顶栏的运行按钮不依赖终端模块是否启用：模块关着时也能从项目文件识别命令。
     pub(in crate::app) fn reload_run_configs(&mut self) {
         self.reload_run_configs_then(|_| {});
     }
@@ -255,8 +257,7 @@ impl App {
         self.run.loads += 1;
         self.run.after.push(Box::new(after));
         let load = self.run.loads;
-        let root = self.editor.root().filter(|_| self.terminal_enabled());
-        let Some(root) = root.map(Path::to_path_buf) else {
+        let Some(root) = self.editor.root().map(Path::to_path_buf) else {
             self.run_configs_loaded(Vec::new(), Vec::new(), false);
             return;
         };

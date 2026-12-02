@@ -29,6 +29,10 @@ pub enum Hover {
     NewTab,
     /// 标签栏无法容纳全部标签时显示在最右端的「⌄」，用于列出全部标签。
     TabList,
+    /// 顶栏右端运行配置的下拉按钮。
+    TopRunMenu,
+    /// 顶栏右端的运行按钮。
+    TopRunPlay,
     /// 标签栏右端「源代码 / 分栏 / 预览」三段切换中的一段。
     Preview(cangie_editor::PreviewMode),
     /// 标签栏右端「在浏览器中打开」。
@@ -171,7 +175,12 @@ impl Hover {
                         | StatusItem::Notices
                         | StatusItem::Lsp
                         | StatusItem::Settings
+                        | StatusItem::CangjieBuild
+                        | StatusItem::CangjieTest
+                        | StatusItem::CangjieRun
+                        | StatusItem::CangjieDebug
                 )
+                | Hover::DebugControl(_)
                 | Hover::StatusMessage
                 | Hover::TreeMore
                 | Hover::GitPanel(
@@ -184,6 +193,8 @@ impl Hover {
                 | Hover::SidebarButton
                 | Hover::Tab(..)
                 | Hover::TabList
+                | Hover::TopRunMenu
+                | Hover::TopRunPlay
                 | Hover::Preview(_)
                 | Hover::Browser
                 | Hover::RunFile

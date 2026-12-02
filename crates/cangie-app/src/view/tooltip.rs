@@ -124,6 +124,25 @@ fn button_tip(app: &App) -> Option<(Rect, String)> {
             app.layout.run_file,
             crate::layout::with_key(t!("cmd-run-current-file"), Some(Action::RunCurrentFile)),
         ),
+        Hover::TopRunMenu => {
+            let rect = app.hits.top_run_menu?;
+            let config = app.run.current()?;
+            (
+                rect,
+                format!("{}\n{}", t!("terminal-run-select"), config.command),
+            )
+        }
+        Hover::TopRunPlay => {
+            let rect = app.hits.top_run_play?;
+            let config = app.run.current()?;
+            (
+                rect,
+                crate::layout::with_key(
+                    &format!("{} · {}", t!("cmd-run-configuration"), config.name),
+                    Some(Action::RunConfiguration),
+                ),
+            )
+        }
         Hover::Commit(crate::app::CommitTarget::Generate) => (
             app.commit_parts().generate?,
             match app.git.commit.generating.running() {

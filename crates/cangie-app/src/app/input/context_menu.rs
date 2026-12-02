@@ -91,6 +91,8 @@ pub enum MenuButton {
     NewTab,
     /// 终端面板标签栏上的运行配置名。
     RunConfigs,
+    /// 顶栏右端的运行配置名。
+    TopRun,
     /// 终端面板标签栏上「+」右边选 shell 的按钮。
     TerminalShells,
     /// 状态栏路径中的第几段（从 0 起）。

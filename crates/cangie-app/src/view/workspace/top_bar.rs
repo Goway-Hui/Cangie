@@ -6,9 +6,115 @@ use crate::app::TabHit;
 
 /// 绘制顶栏：底色与编辑区相同，与下方的代码区之间不绘制分隔线。
 ///
-/// 标签为胶囊形状，一直排到顶栏右端；右端不放按钮。
+/// 标签为胶囊形状，一直排到顶栏右端；右端显示运行配置和运行按钮。没有运行配置时右端不放按钮。
 pub(in crate::view) fn draw_top_bar(app: &mut App, frame: &mut Frame<'_>) {
-    draw_tabs(app, frame);
+    let area = app.layout.tabs;
+    let run = top_run_buttons(app, frame, area);
+    let tabs = match run {
+        Some(buttons) => Rect::new(
+            area.x,
+            area.y,
+            (buttons.menu.x - RUN_TABS_GAP - area.x).max(0.0),
+            area.h,
+        ),
+        None => area,
+    };
+    draw_tabs(app, frame, tabs);
+    if let Some(buttons) = run {
+        draw_top_run(app, frame, buttons);
+    }
+}
+
+/// 顶栏右端运行配置组的两个按钮。
+#[derive(Clone, Copy)]
+struct TopRunButtons {
+    /// 当前配置名和下拉箭头。
+    menu: Rect,
+    /// 运行（运行中是重新运行）。
+    play: Rect,
+}
+
+/// 运行配置组和标签栏之间的距离（逻辑像素）。
+const RUN_TABS_GAP: f32 = 8.0;
+
+/// 顶栏右端运行配置组的位置；没有运行配置或空间不够时为空。
+fn top_run_buttons(app: &App, frame: &mut Frame<'_>, area: Rect) -> Option<TopRunButtons> {
+    let config = app.run.current()?;
+    // 预览切换、浏览器、运行当前文件和移至面板也占标签栏右端，运行组排在它们左边。
+    let right = [
+        app.layout.preview,
+        app.layout.browser,
+        app.layout.run_file,
+        app.layout.terminal_return,
+    ]
+    .into_iter()
+    .filter(|rect| rect.w > 0.0)
+    .map(|rect| rect.x)
+    .fold(area.right(), f32::min);
+    let name = frame.measure(Font::ui(app.fonts.ui), &config.name);
+    let menu_w = (name + 30.0).clamp(54.0, 120.0);
+    let total = menu_w + TAB_GAP + BUTTON;
+    // 至少给标签栏留下几个标签的宽度，窗口太窄时不显示运行组。
+    if right - area.x < total + 140.0 {
+        return None;
+    }
+    let button_y = area.y + (area.h - BUTTON) / 2.0;
+    let menu = Rect::new(right - total, button_y, menu_w, BUTTON);
+    let play = Rect::new(menu.right() + TAB_GAP, button_y, BUTTON, BUTTON);
+    Some(TopRunButtons { menu, play })
+}
+
+/// 绘制运行配置下拉按钮和运行按钮：配置名和箭头，运行中是重新运行的图标。
+fn draw_top_run(app: &mut App, frame: &mut Frame<'_>, buttons: TopRunButtons) {
+    use crate::app::MenuButton;
+    let p = std::sync::Arc::clone(&app.palette);
+    let area = app.layout.tabs;
+    let Some(config) = app.run.current() else {
+        return;
+    };
+    let open = app.overlays.menu_button == Some(MenuButton::TopRun);
+    let hovered_menu = app.pointer.hover == Hover::TopRunMenu;
+    let hovered_play = app.pointer.hover == Hover::TopRunPlay;
+
+    draw_button(frame, &p, buttons.menu, area, hovered_menu, open);
+    let color = if open || hovered_menu {
+        p.text
+    } else {
+        p.text_muted
+    };
+    let room = buttons.menu.w - 26.0;
+    let name = ellipsize(frame, &config.name, app.fonts.ui, room);
+    ui_text(
+        frame,
+        app,
+        buttons.menu.x + 9.0,
+        buttons.menu,
+        &name,
+        color,
+        buttons.menu,
+    );
+    icons::chevron(
+        frame,
+        (
+            buttons.menu.right() - 12.0,
+            buttons.menu.y + buttons.menu.h / 2.0,
+        ),
+        8.0,
+        icons::Direction::Down,
+        color,
+        buttons.menu,
+    );
+
+    draw_button(frame, &p, buttons.play, area, hovered_play, false);
+    let at = center(buttons.play);
+    if app.run_config_running() {
+        icons::refresh(frame, at, p.git_added, buttons.play);
+    } else {
+        icons::play(frame, at, p.git_added, buttons.play);
+    }
+
+    app.hits.top_run_menu = Some(buttons.menu);
+    app.hits.top_run_play = Some(buttons.play);
 }
 
 /// 绘制顶栏右端的窗口按钮（最小化、最大化或还原、关闭），由应用绘制标题栏时才有。
@@ -199,8 +305,7 @@ fn tab_width_limit(app: &App) -> f32 {
 ///
 /// 放不下时可以横向滚动，被裁掉的一端渐隐，新建按钮和列出全部标签的「⌄」固定在右端。
 /// 同时更新 `app.tabs` 中的几何信息和各标签的命中区域。
-fn draw_tabs(app: &mut App, frame: &mut Frame<'_>) {
-    let area = app.layout.tabs;
+fn draw_tabs(app: &mut App, frame: &mut Frame<'_>, area: Rect) {
     let top = area.y + (area.h - TAB_HEIGHT) / 2.0;
     let button_y = area.y + (area.h - BUTTON) / 2.0;
 

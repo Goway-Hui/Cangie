@@ -321,6 +321,18 @@ impl App {
             Target::SidebarButton => self.toggle_sidebar(),
             Target::NewTab => self.press_new_tab(),
             Target::TabList => self.open_tab_list_menu(),
+            Target::TopRunMenu => {
+                if let Some(menu) = self.hits.top_run_menu {
+                    self.open_button_menu(
+                        crate::app::MenuButton::TopRun,
+                        crate::app::input::context_menu::MenuTarget::RunConfigs,
+                        (menu.x, menu.bottom()),
+                    );
+                }
+            }
+            Target::TopRunPlay => {
+                self.run_action(crate::keymap::Action::RunConfiguration);
+            }
             Target::Preview(mode) => self.choose_preview_mode(mode),
             Target::Browser => self.open_in_browser(),
             Target::RunFile => self.run_active_file(),

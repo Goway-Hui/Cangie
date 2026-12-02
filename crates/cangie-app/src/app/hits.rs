@@ -178,6 +178,10 @@ pub struct Hits {
     pub(crate) tab_switch: Vec<(Rect, usize)>,
     /// `.http` 文件行号栏中发送请求的按钮的位置和请求行的行号（从 0 起）。
     pub(crate) http_runs: Vec<(Rect, usize)>,
+    /// 顶栏右端运行配置下拉按钮的位置；没有运行配置时为 `None`。
+    pub(crate) top_run_menu: Option<Rect>,
+    /// 顶栏右端运行按钮的位置；没有运行配置时为 `None`。
+    pub(crate) top_run_play: Option<Rect>,
 }
 
 impl Hits {
@@ -248,6 +252,8 @@ impl Hits {
             keys_parts,
             tab_switch,
             http_runs,
+            top_run_menu,
+            top_run_play,
         } = self;
         lsp_diagnostics.clear();
         *lsp_actions = None;
@@ -313,5 +319,7 @@ impl Hits {
         keys_parts.clear();
         tab_switch.clear();
         http_runs.clear();
+        *top_run_menu = None;
+        *top_run_play = None;
     }
 }

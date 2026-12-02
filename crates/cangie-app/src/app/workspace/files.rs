@@ -1419,23 +1419,9 @@ impl App {
     pub(in crate::app) fn on_picked(&mut self, kind: Pick, path: Option<PathBuf>) {
         // 关闭流程中的「保存」在等待这次另存为：保存成功后继续处理剩下的文档；
         // 取消或保存失败时放弃整个关闭。
-        let continuation = match kind {
-            Pick::SaveAs(_) => self.closing.continuation.take(),
-            Pick::Open
-            | Pick::OpenFolder
-            | Pick::NewCangjieProject
-            | Pick::FolderOf(_)
-            | Pick::WslFolder(_)
-            | Pick::WorktreeFolder
-            | Pick::AddFolder
-            | Pick::BackgroundImage
-            | Pick::KeyFile
-            | Pick::Download(_)
-            | Pick::SaveProject
-            | Pick::OpenProject
-            | Pick::ExportSettings
-            | Pick::ImportSettings => None,
-        };
+        let continuation = matches!(kind, Pick::SaveAs(_))
+            .then(|| self.closing.continuation.take())
+            .flatten();
 
         let Some(path) = path else { return };
 
