@@ -45,12 +45,16 @@ const MAX_SHOWN: usize = 8;
 const ACTIONS: &[(StartAction, Action)] = if cfg!(target_os = "macos") {
     &[
         (StartAction::Settings, Action::Settings),
+        (StartAction::NewCangjieProject, Action::CangjieNewProject),
+        (StartAction::NewCangjieFile, Action::CangjieNewFile),
         (StartAction::NewFile, Action::NewFile),
         (StartAction::Open, Action::OpenFile),
     ]
 } else {
     &[
         (StartAction::Settings, Action::Settings),
+        (StartAction::NewCangjieProject, Action::CangjieNewProject),
+        (StartAction::NewCangjieFile, Action::CangjieNewFile),
         (StartAction::NewFile, Action::NewFile),
         (StartAction::Open, Action::OpenFile),
         (StartAction::OpenFolder, Action::OpenFolder),
@@ -73,6 +77,8 @@ fn actions(app: &App) -> Vec<(StartAction, Action)> {
 fn action_label(action: StartAction) -> &'static str {
     match action {
         StartAction::Settings => t!("workspace-start-settings"),
+        StartAction::NewCangjieProject => t!("workspace-start-new-cangjie"),
+        StartAction::NewCangjieFile => t!("workspace-start-new-cangjie-file"),
         StartAction::NewFile => t!("workspace-start-new-file"),
         StartAction::OpenFolder => t!("workspace-start-open-folder"),
         StartAction::CloneRepository => t!("workspace-start-clone"),
@@ -664,7 +670,9 @@ fn action_icon(app: &App, frame: &mut Frame<'_>, action: StartAction, row: Rect)
     // 图标与空编辑区页上同一操作的图标相同。
     match action {
         StartAction::Settings => icons::gear(frame, (cx, cy), color, clip),
-        StartAction::NewFile => icons::new_file(frame, (cx - 6.0, cy - 7.5), color, clip),
+        StartAction::NewCangjieProject | StartAction::NewCangjieFile | StartAction::NewFile => {
+            icons::new_file(frame, (cx - 6.0, cy - 7.5), color, clip);
+        }
         StartAction::Open if !cfg!(target_os = "macos") => {
             icons::files(frame, (cx, cy), 1.0, color, clip);
         }

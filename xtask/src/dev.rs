@@ -39,6 +39,7 @@ const LAYERS: &[(&str, &[&str])] = &[
             "cangie-emoji",
             "cangie-i18n",
             "cangie-lsp",
+            "cangie-dap",
             "cangie-preview",
             "cangie-pty",
             "cangie-search",

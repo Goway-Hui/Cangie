@@ -343,6 +343,21 @@ impl Action {
             ShowPreviewOnly => "Show Preview Only",
             ToggleReadOnly => "Toggle Read-Only",
             ToggleReadOnlyAll => "Toggle Read-Only for All Files",
+            CangjieNewProject => "Cangjie: New Project…",
+            CangjieNewFile => "Cangjie: New File",
+            CangjieBuild => "Cangjie: Build",
+            CangjieTest => "Cangjie: Test",
+            CangjieRun => "Cangjie: Run",
+            DebugStart => "Start Debugging",
+            DebugStop => "Stop Debugging",
+            DebugNext => "Step Over",
+            DebugStepIn => "Step Into",
+            DebugStepOut => "Step Out",
+            ToggleBreakpoint => "Toggle Breakpoint",
+            ToggleBreakpointEnabled => "Enable/Disable Breakpoint",
+            EditBreakpointCondition => "Edit Breakpoint Condition…",
+            DebugEvaluate => "Debug: Evaluate Expression…",
+            DebugAddWatch => "Debug: Add Watch Expression…",
         }
     }
 }

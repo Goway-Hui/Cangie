@@ -154,6 +154,12 @@ pub(crate) enum HeaderHit {
     Split,
     /// 运行配置的按钮。
     Run(run::RunButton),
+    /// 调试控制按钮。
+    Debug(crate::app::debug::DebugControl),
+    /// 调试调用栈行。
+    DebugStack(usize),
+    /// 调试变量树节点。
+    DebugVariable(crate::app::debug::DebugPath),
     /// 查找条的一部分。
     Find(FindPart),
 }

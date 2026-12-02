@@ -114,6 +114,17 @@ impl Screen<'_> {
         if self.doc.bookmarks().contains(row.line) {
             let center = self.bookmark_center(row);
             icons::bookmark(frame, center, self.app.palette.accent, self.gutter);
+        } else if let Some(bp) =
+            self.app.debug.breakpoints.iter().find(|bp| {
+                Some(bp.path.as_path()) == self.doc.path.as_deref() && bp.line == row.line
+            })
+        {
+            let color = if bp.enabled {
+                self.app.palette.error
+            } else {
+                self.app.palette.text_muted
+            };
+            self.draw_problem_dot(frame, row, color);
         } else if self.problems.binary_search(&row.line).is_ok() {
             self.draw_problem_dot(frame, row, self.app.palette.error);
         }

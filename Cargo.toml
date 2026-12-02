@@ -18,6 +18,7 @@ cangie-emoji = { path = "crates/cangie-emoji" }
 cangie-syntax = { path = "crates/cangie-syntax" }
 cangie-search = { path = "crates/cangie-search" }
 cangie-lsp = { path = "crates/cangie-lsp" }
+cangie-dap = { path = "crates/cangie-dap" }
 cangie-editor = { path = "crates/cangie-editor" }
 cangie-preview = { path = "crates/cangie-preview" }
 cangie-pty = { path = "crates/cangie-pty" }
@@ -33,6 +34,9 @@ cangie-watch = { path = "crates/cangie-watch" }
 cpui-render = "0.1.2"
 # CPUI 的图标集：零依赖的线性图标几何数据。
 cpui-icons = "0.1"
+# DAP 调试协议的 JSON 序列化。
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
 # 只把 LF、CR、CRLF 当换行。默认的 `unicode_lines` 还认 VT、FF、U+0085、U+2028、U+2029，
 # 行号会和编译器、git、grep 报的对不上（C 和 Python 源码里常见分页符 FF）。

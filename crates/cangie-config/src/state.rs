@@ -169,6 +169,8 @@ pub struct State {
     pub vim_searches: Vec<String>,
     /// 是否已经提示过 Vim 模式接管了编辑区也在用的 `Ctrl` 键：只在第一次遇到时提示。
     pub vim_keys_noticed: bool,
+    /// 各项目的调试断点：目录 → 文件 → (零基行, 零基字符列, 是否启用)。
+    pub debug_breakpoints: DebugBreakpoints,
 }
 
 /// Vim 模式的两种历史各自记录的条数上限（条）。
@@ -688,6 +690,7 @@ impl State {
         state.markdown_toc_pinned =
             root.get("markdownTocPinned").and_then(Json::as_bool) == Some(true);
         state.vim_keys_noticed = root.get("vimKeysNoticed").and_then(Json::as_bool) == Some(true);
+        state.debug_breakpoints = read_debug_breakpoints(root.get("debugBreakpoints"));
         state.recent_languages = (root.get("recentLanguages").and_then(Json::as_array))
             .unwrap_or_default()
             .iter()
@@ -945,6 +948,12 @@ impl State {
             fields.push(("trustedRepos", Json::Array(repos.collect())));
         }
         self.vim_fields(&mut fields);
+        if !self.debug_breakpoints.is_empty() {
+            fields.push((
+                "debugBreakpoints",
+                debug_breakpoints_json(&self.debug_breakpoints),
+            ));
+        }
 
         let mut out = Json::object(fields).write(0);
         out.push('\n');
@@ -1455,6 +1464,7 @@ fn window_frame(json: &std::collections::BTreeMap<String, Json>) -> Option<Windo
     })
 }
 
+mod breakpoints;
 mod chosen;
 mod places;
 mod rename;
@@ -1462,6 +1472,8 @@ mod repositories;
 mod session;
 mod terminal;
 pub mod writer;
+pub use breakpoints::{BreakpointRow, DebugBreakpoints, ProjectBreakpoints};
+use breakpoints::{debug_breakpoints_json, read_debug_breakpoints};
 use chosen::read_chosen;
 pub use places::{FilePlace, MAX_PLACES};
 use places::{read_file_places, read_views, write_file_places};

@@ -255,6 +255,13 @@ pub(super) const COMMON: &[PresetRow] = &[
     // 两套方案在 macOS 上都用 ⌃⌘F，与菜单栏「窗口」菜单中的「进入全屏幕」相同。Windows、Linux
     // 上只有 VS Code 方案用 F11，IDEA 方案的 F11 是书签（见 `ToggleBookmark`）。
     row(ToggleFullScreen, Global, &["ctrl+cmd+f"], &[]),
+    row(CangjieBuild, Global, &["cmd+shift+b"], &["ctrl+shift+b"]),
+    row(CangjieTest, Global, &["ctrl+alt+t"], &["ctrl+alt+t"]),
+    row(CangjieRun, Global, &["f6"], &["f6"]),
+    row(DebugStart, Global, &["f5"], &["f5"]),
+    row(DebugStop, Global, &["ctrl+shift+f5"], &["ctrl+shift+f5"]),
+    row(DebugNext, Global, &["f10"], &["f10"]),
+    row(ToggleBreakpoint, Editor, &["f9"], &["f9"]),
 ];
 
 /// 共用的键在 Linux 上与 Windows 不同的部分。

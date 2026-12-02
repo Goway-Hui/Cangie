@@ -80,6 +80,14 @@ pub enum PromptKind {
     VimSearch { forward: bool },
     /// Vim 模式的命令行。
     VimCommand,
+    /// 新建仓颉项目的目录名；`parent` 是所选的父目录。
+    CangjieNewProject { parent: PathBuf },
+    /// 编辑断点条件表达式。
+    BreakpointCondition { document: DocumentId, line: usize },
+    /// 调试器求值表达式。
+    DebugEvaluate,
+    /// 添加调试监视表达式。
+    DebugWatch,
 }
 
 impl PromptKind {
@@ -92,7 +100,14 @@ impl PromptKind {
     pub fn takes_text(&self) -> bool {
         matches!(
             self,
-            Self::Stash | Self::StashFiles(_) | Self::NewTag { .. } | Self::RenameBranch { .. }
+            Self::Stash
+                | Self::StashFiles(_)
+                | Self::NewTag { .. }
+                | Self::RenameBranch { .. }
+                | Self::CangjieNewProject { .. }
+                | Self::BreakpointCondition { .. }
+                | Self::DebugEvaluate
+                | Self::DebugWatch
         )
     }
 }

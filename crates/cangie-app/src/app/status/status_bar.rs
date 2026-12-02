@@ -28,6 +28,14 @@ pub enum StatusItem {
     Language,
     /// 当前文档的语言服务器状态及菜单。
     Lsp,
+    /// 构建当前仓颉项目。
+    CangjieBuild,
+    /// 测试当前仓颉项目。
+    CangjieTest,
+    /// 运行当前仓颉项目。
+    CangjieRun,
+    /// 调试当前仓颉项目。
+    CangjieDebug,
     /// 当前的仓库或工作树（有多个位置时才有）：点击弹出系统菜单切换。
     Worktree,
     /// Git 的当前分支：点击弹出系统菜单切换。
@@ -93,6 +101,22 @@ impl App {
             self.click_update();
             return;
         }
+        if item == StatusItem::CangjieBuild {
+            self.run_action(crate::keymap::Action::CangjieBuild);
+            return;
+        }
+        if item == StatusItem::CangjieTest {
+            self.run_action(crate::keymap::Action::CangjieTest);
+            return;
+        }
+        if item == StatusItem::CangjieRun {
+            self.run_action(crate::keymap::Action::CangjieRun);
+            return;
+        }
+        if item == StatusItem::CangjieDebug {
+            self.run_action(crate::keymap::Action::DebugStart);
+            return;
+        }
         // 服务器尚未启动时，点击重新弹出启用提示，其他状态弹出服务器菜单。
         if item == StatusItem::Lsp
             && let Some(id) = self.editor.active().map(|d| d.id)
@@ -121,7 +145,11 @@ impl App {
                 | StatusItem::Remote
                 | StatusItem::Notices
                 | StatusItem::Settings
-                | StatusItem::Update,
+                | StatusItem::Update
+                | StatusItem::CangjieBuild
+                | StatusItem::CangjieTest
+                | StatusItem::CangjieRun
+                | StatusItem::CangjieDebug,
                 _,
             ) => return,
         };

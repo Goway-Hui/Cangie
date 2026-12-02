@@ -52,6 +52,14 @@ pub enum StatusKey {
     Language,
     /// 语言服务器及当前文档的诊断。
     Lsp,
+    /// 构建当前仓颉项目。
+    CangjieBuild,
+    /// 测试当前仓颉项目。
+    CangjieTest,
+    /// 运行当前仓颉项目。
+    CangjieRun,
+    /// 调试当前仓颉项目。
+    CangjieDebug,
     /// 新版本提示。
     Update,
 }

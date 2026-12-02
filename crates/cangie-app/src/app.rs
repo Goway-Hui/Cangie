@@ -5,6 +5,8 @@
 //! [`Action`](crate::keymap::Action)，或直接修改状态。
 
 pub(crate) mod animation;
+pub(crate) mod cangjie;
+pub(crate) mod debug;
 pub(crate) mod diff;
 pub(crate) mod editor;
 mod fields;
@@ -228,6 +230,10 @@ pub enum UserEvent {
     /// 文件树拖动后确认了「移动」：第一个参数中的各个路径移入第二个参数指定的目录；
     /// 勾选「不再询问」时第三个参数为 `true`。
     Move(Vec<PathBuf>, PathBuf, bool),
+    /// 调试器启动请求已获确认。
+    DebugApproved(Box<debug::DebugLaunch>),
+    /// 调试器后台适配器事件（代际编号与事件）。
+    Debug(debug::Generation, Box<debug::ReaderEvent>),
     /// 「要在哪里打开」提示框中做了选择：目录、是否在新窗口打开、是否勾选了「不再询问」。
     OpenFolderIn(PathBuf, bool, bool),
     /// 「要在哪里打开」提示框中选择了「添加到此项目」：该目录加入当前项目。
@@ -455,6 +461,8 @@ pub enum Focus {
     Results,
     /// 终端面板。
     Terminal,
+    /// 调试面板。
+    DebugPanel,
     /// 终端的查找条。
     TerminalFind,
     /// 终端标签上的重命名输入框。
@@ -501,6 +509,7 @@ impl Focus {
                 | Focus::CommitList
                 | Focus::Outline
                 | Focus::Terminal
+                | Focus::DebugPanel
         )
     }
 
@@ -767,6 +776,8 @@ pub struct App {
     pub(crate) lsp: lsp::Manager,
     /// 终端面板（终端模块）。
     pub(crate) terminal: terminal::TerminalPanel,
+    /// 调试面板与断点状态（仓颉 DAP 调试器）。
+    pub(crate) debug: debug::DebugState,
     /// 当前目录的运行配置。
     pub(crate) run: terminal::run::RunConfigs,
     /// 当前生效的配置。

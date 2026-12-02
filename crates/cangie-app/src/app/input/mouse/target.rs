@@ -358,6 +358,15 @@ impl App {
             Target::PaneDivider(index) => Hover::PaneDivider(index),
             Target::TerminalSplit(index) => Hover::TerminalSplit(index),
             Target::TerminalGroupSplit(index) => Hover::TerminalGroupSplit(index),
+            Target::TerminalHeader(crate::app::terminal::HeaderHit::Debug(control)) => {
+                Hover::DebugControl(control)
+            }
+            Target::TerminalHeader(crate::app::terminal::HeaderHit::DebugStack(index)) => {
+                Hover::DebugStack(index)
+            }
+            Target::TerminalHeader(crate::app::terminal::HeaderHit::DebugVariable(path)) => {
+                Hover::DebugVariable(path)
+            }
             Target::TerminalHeader(hit) => Hover::TerminalHeader(hit),
             Target::TerminalBlock(hit) => Hover::TerminalBlock(hit),
             // 遮挡下方但没有按钮的区域，以及没有悬停效果的部件：输入条、顶栏空白、编辑区文字。

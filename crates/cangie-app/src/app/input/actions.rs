@@ -712,6 +712,27 @@ impl App {
             NextError => self.step_terminal_error(true),
             PreviousError => self.step_terminal_error(false),
             SendToTerminal => self.send_to_terminal(),
+            CangjieNewProject => self.ask_new_cangjie_project(),
+            CangjieNewFile => self.new_cangjie_file(),
+            CangjieBuild => self.run_cangjie_command(crate::app::cangjie::CangjieCommand::Build),
+            CangjieTest => self.run_cangjie_command(crate::app::cangjie::CangjieCommand::Test),
+            CangjieRun => self.run_cangjie_command(crate::app::cangjie::CangjieCommand::Run),
+            DebugStart => {
+                if self.debug.status == crate::app::debug::DebugStatus::Stopped {
+                    self.debug_continue();
+                } else {
+                    self.start_debug();
+                }
+            }
+            DebugStop => self.stop_debug(),
+            DebugNext => self.debug_next(),
+            DebugStepIn => self.debug_step_in(),
+            DebugStepOut => self.debug_step_out(),
+            ToggleBreakpoint => self.toggle_debug_breakpoint_at_caret(),
+            ToggleBreakpointEnabled => self.toggle_debug_breakpoint_enabled_at_caret(),
+            EditBreakpointCondition => self.prompt_breakpoint_condition_at_caret(),
+            DebugEvaluate => self.prompt_debug_evaluate(),
+            DebugAddWatch => self.prompt_debug_watch(),
         }
         self.request_redraw();
         true
@@ -729,6 +750,36 @@ impl App {
                 return false;
             }
             Action::RunConfiguration if self.editor.root().is_none() => return false,
+            Action::CangjieBuild | Action::CangjieTest | Action::CangjieRun
+                if !self.cangjie_project_open() =>
+            {
+                return false;
+            }
+            Action::DebugStart
+                if self.debug.status != crate::app::debug::DebugStatus::Stopped
+                    && !self.cangjie_project_open()
+                    && self.config.debug_program.is_none() =>
+            {
+                return false;
+            }
+            Action::DebugStop if !self.debug_active() => return false,
+            Action::DebugNext | Action::DebugStepIn | Action::DebugStepOut
+                if self.debug.status != crate::app::debug::DebugStatus::Stopped =>
+            {
+                return false;
+            }
+            Action::ToggleBreakpoint
+            | Action::ToggleBreakpointEnabled
+            | Action::EditBreakpointCondition
+                if self
+                    .editor
+                    .active()
+                    .and_then(|doc| doc.path.as_ref())
+                    .is_none() =>
+            {
+                return false;
+            }
+            Action::DebugEvaluate if !self.debug_active() => return false,
             // 焦点不在文件树或没有选中项时不可用：快捷键不被占用，交给其他控件处理。
             Action::CopyAsPrompt => {
                 return self.focus == Focus::Tree

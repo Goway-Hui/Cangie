@@ -262,6 +262,26 @@ pub(super) fn draw_goto(app: &mut App, frame: &mut Frame<'_>) {
                     commit = crate::app::git::log::short(at)
                 ),
             ),
+            crate::app::PromptKind::CangjieNewProject { parent } => (
+                t!("cangjie-project-name"),
+                t!("cangjie-project-invalid-name"),
+                t!("cangjie-project-location", path = parent.to_string_lossy()),
+            ),
+            crate::app::PromptKind::BreakpointCondition { .. } => (
+                t!("debug-condition-title"),
+                t!("debug-condition-placeholder"),
+                t!("debug-condition-hint").to_owned(),
+            ),
+            crate::app::PromptKind::DebugEvaluate => (
+                t!("debug-eval-title"),
+                t!("debug-eval-placeholder"),
+                t!("debug-eval-hint").to_owned(),
+            ),
+            crate::app::PromptKind::DebugWatch => (
+                t!("debug-watch-title"),
+                t!("debug-watch-placeholder"),
+                t!("debug-watch-hint").to_owned(),
+            ),
             // Vim 模式的命令行与查找画在状态栏所在的一行，不经此处。
             crate::app::PromptKind::VimSearch { .. } | crate::app::PromptKind::VimCommand => {
                 ("", "", String::new())

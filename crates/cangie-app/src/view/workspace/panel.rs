@@ -1040,6 +1040,35 @@ pub(in crate::view) fn tooltip(app: &App) -> Option<(Rect, String)> {
             let rect = app.hits.status.iter().find(|(_, i)| *i == item)?.0;
             Some((rect, app.lsp_status_tip()?))
         }
+        Hover::DebugControl(control) => {
+            let rect = app
+                .debug
+                .ui
+                .control_hits
+                .iter()
+                .find(|(_, c)| *c == control)?
+                .0;
+            Some((rect, control.title().to_owned()))
+        }
+        Hover::Status(
+            item @ (crate::app::StatusItem::CangjieBuild
+            | crate::app::StatusItem::CangjieTest
+            | crate::app::StatusItem::CangjieRun
+            | crate::app::StatusItem::CangjieDebug),
+        ) => {
+            let rect = app.hits.status.iter().find(|(_, i)| *i == item)?.0;
+            let (label, action) = match item {
+                crate::app::StatusItem::CangjieBuild => {
+                    (t!("cmd-cangjie-build"), Action::CangjieBuild)
+                }
+                crate::app::StatusItem::CangjieTest => {
+                    (t!("cmd-cangjie-test"), Action::CangjieTest)
+                }
+                crate::app::StatusItem::CangjieRun => (t!("cmd-cangjie-run"), Action::CangjieRun),
+                _ => (t!("debug-start"), Action::DebugStart),
+            };
+            Some((rect, with_key(label, Some(action))))
+        }
         Hover::Status(item @ crate::app::StatusItem::ReadOnly) => {
             let rect = app.hits.status.iter().find(|(_, i)| *i == item)?.0;
             let label = with_key(t!("cmd-toggle-read-only"), Some(Action::ToggleReadOnly));

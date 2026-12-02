@@ -78,6 +78,12 @@ pub enum Hover {
     Combined(git::combined::CombinedHit),
     /// 终端面板标签栏上的标签、关闭按钮、「+」和位置按钮。
     TerminalHeader(terminal::HeaderHit),
+    /// 调试面板顶部控制按钮。
+    DebugControl(debug::DebugControl),
+    /// 调试面板调用栈中的一帧。
+    DebugStack(usize),
+    /// 调试面板变量树中的一项。
+    DebugVariable(debug::DebugPath),
     /// 终端中命令块的色带与吸顶的命令行。
     TerminalBlock(terminal::BlockHit),
     Placeholder(PlaceholderAction),

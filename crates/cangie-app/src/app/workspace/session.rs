@@ -11,6 +11,10 @@ pub enum StartAction {
     Settings,
     /// 新建未命名文件（`⌘N`）。
     NewFile,
+    /// 新建仓颉项目。
+    NewCangjieProject,
+    /// 新建仓颉源文件。
+    NewCangjieFile,
     /// macOS 上打开文件或目录（`⌘O`），选择器中都能选；其他平台上只打开文件（`Ctrl+O`）。
     Open,
     /// 打开目录（`Ctrl+K Ctrl+O`）；只在选择器不能同时选文件和目录的平台上显示。
@@ -330,6 +334,7 @@ impl App {
         }
         self.switch_terminal(session.as_ref().and_then(|s| s.terminal.as_ref()));
         self.switch_run_configs(session.as_ref().and_then(|s| s.run.clone()));
+        self.load_debug_breakpoints();
 
         self.relayout();
         self.ensure_caret_visible();
@@ -721,6 +726,8 @@ impl App {
         match action {
             StartAction::Settings => self.open_settings(),
             StartAction::NewFile => self.new_file(),
+            StartAction::NewCangjieProject => self.ask_new_cangjie_project(),
+            StartAction::NewCangjieFile => self.new_cangjie_file(),
             StartAction::Open => self.pick(Pick::Open),
             StartAction::OpenFolder => self.pick(Pick::OpenFolder),
             StartAction::CloneRepository => self.open_clone_dialog(),

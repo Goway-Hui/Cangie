@@ -34,6 +34,8 @@ pub enum Pick {
     Open,
     /// 只能选择目录。
     OpenFolder,
+    /// 选择新建仓颉项目的父目录。
+    NewCangjieProject,
     /// 只能选择目录，从参数指定的目录开始。
     FolderOf(PathBuf),
     /// 选择目录，初始位置是参数指定的 WSL 发行版的根目录。
@@ -1170,6 +1172,7 @@ impl App {
             Pick::ExportSettings => (EXPORTED_SETTINGS.to_owned(), None),
             Pick::Open
             | Pick::OpenFolder
+            | Pick::NewCangjieProject
             | Pick::WslFolder(_)
             | Pick::WorktreeFolder
             | Pick::AddFolder
@@ -1203,6 +1206,7 @@ impl App {
                     types: SETTINGS_EXTENSIONS,
                 },
                 Pick::OpenFolder
+                | Pick::NewCangjieProject
                 | Pick::FolderOf(_)
                 | Pick::WslFolder(_)
                 | Pick::WorktreeFolder
@@ -1269,6 +1273,7 @@ impl App {
                     (choose, t!("workspace-remote-dialog-key-choose"))
                 }
                 Pick::OpenFolder
+                | Pick::NewCangjieProject
                 | Pick::FolderOf(_)
                 | Pick::WslFolder(_)
                 | Pick::WorktreeFolder
@@ -1328,7 +1333,10 @@ impl App {
                 Pick::Open | Pick::BackgroundImage => t!("cmd-open-file"),
                 Pick::OpenProject => t!("cmd-open-project"),
                 Pick::KeyFile => t!("workspace-remote-dialog-key-choose"),
-                Pick::OpenFolder | Pick::FolderOf(_) | Pick::WorktreeFolder => {
+                Pick::OpenFolder
+                | Pick::NewCangjieProject
+                | Pick::FolderOf(_)
+                | Pick::WorktreeFolder => {
                     t!("cmd-open-folder")
                 }
                 Pick::AddFolder => t!("cmd-add-folder"),
@@ -1372,6 +1380,7 @@ impl App {
                     | Pick::OpenProject
                     | Pick::ImportSettings => dialog.pick_file(),
                     Pick::OpenFolder
+                    | Pick::NewCangjieProject
                     | Pick::FolderOf(_)
                     | Pick::WslFolder(_)
                     | Pick::WorktreeFolder
@@ -1414,6 +1423,7 @@ impl App {
             Pick::SaveAs(_) => self.closing.continuation.take(),
             Pick::Open
             | Pick::OpenFolder
+            | Pick::NewCangjieProject
             | Pick::FolderOf(_)
             | Pick::WslFolder(_)
             | Pick::WorktreeFolder
@@ -1432,6 +1442,7 @@ impl App {
         match kind {
             Pick::Open => self.open_from_outside(&path),
             Pick::OpenFolder | Pick::FolderOf(_) | Pick::WslFolder(_) => self.open_path(&path),
+            Pick::NewCangjieProject => self.prompt_cangjie_project(path),
             Pick::WorktreeFolder => self.worktree_folder_picked(path),
             Pick::AddFolder => self.add_folder(&path),
             Pick::BackgroundImage => self.set_background_image(Some(path)),

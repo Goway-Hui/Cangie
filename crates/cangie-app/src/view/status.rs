@@ -52,6 +52,10 @@ const DOCUMENT: &[StatusKey] = &[
     StatusKey::Indent,
     StatusKey::Language,
     StatusKey::Lsp,
+    StatusKey::CangjieBuild,
+    StatusKey::CangjieTest,
+    StatusKey::CangjieRun,
+    StatusKey::CangjieDebug,
 ];
 
 /// 图片预览组的项，按从左到右的顺序。
@@ -665,6 +669,28 @@ pub(super) fn draw_status(app: &mut App, frame: &mut Frame<'_>) {
     if let Some(label) = app.lsp_status() {
         let label = lsp_label(label, app.lsp_counts());
         items.push((StatusKey::Lsp, label, Some(StatusItem::Lsp)));
+    }
+    if app.cangjie_project_open() {
+        items.push((
+            StatusKey::CangjieBuild,
+            t!("status-cangjie-build").to_owned(),
+            Some(StatusItem::CangjieBuild),
+        ));
+        items.push((
+            StatusKey::CangjieTest,
+            t!("status-cangjie-test").to_owned(),
+            Some(StatusItem::CangjieTest),
+        ));
+        items.push((
+            StatusKey::CangjieRun,
+            t!("status-cangjie-run").to_owned(),
+            Some(StatusItem::CangjieRun),
+        ));
+        items.push((
+            StatusKey::CangjieDebug,
+            t!("status-cangjie-debug").to_owned(),
+            Some(StatusItem::CangjieDebug),
+        ));
     }
     draw_group(
         frame,

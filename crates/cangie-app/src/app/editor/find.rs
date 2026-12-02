@@ -650,6 +650,20 @@ impl App {
             PromptKind::StashFiles(paths) => self.git_stash_files(&input, paths),
             PromptKind::NewTag { at } => self.git_new_tag(&input, at),
             PromptKind::RenameBranch { old } => self.git_rename_branch(old, &input),
+            PromptKind::CangjieNewProject { parent } => {
+                self.create_cangjie_project(&parent, &input)
+            }
+            PromptKind::BreakpointCondition { document, line } => {
+                self.set_debug_breakpoint_condition(document, line, Some(input), None);
+            }
+            PromptKind::DebugEvaluate => {
+                self.open_debug_panel();
+                self.evaluate_debug_expression(input);
+            }
+            PromptKind::DebugWatch => {
+                self.open_debug_panel();
+                self.add_debug_watch(input);
+            }
             PromptKind::VimSearch { .. } | PromptKind::VimCommand => {
                 self.vim_prompt_submit(&input);
             }

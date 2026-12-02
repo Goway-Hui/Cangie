@@ -117,6 +117,7 @@ pub(super) const SECTIONS: &[(&str, &[Field])] = &[
     ("latex", LATEX),
     ("update", UPDATE),
     ("terminal", TERMINAL),
+    ("debug", DEBUG),
     ("vim", VIM),
     ("git", GIT),
     ("ai", AI),
@@ -125,6 +126,7 @@ pub(super) const SECTIONS: &[(&str, &[Field])] = &[
     ("keyboard", KEYBOARD),
     ("format", FORMAT),
     ("lsp", LSP),
+    ("cangjie", CANGJIE),
 ];
 
 /// 顶层的单值设置，写在各节之后。
@@ -1107,6 +1109,15 @@ fn remote_folder_key(key: &str) -> Option<String> {
     }
     Some(format!("{}:/{}", target.as_str(), segments.join("/")))
 }
+
+/// `debug` 一节：调试目标程序与适配器。
+const DEBUG: &[Field] = &[
+    string_field!("program", debug_program),
+    string_field!("adapter", debug_adapter),
+];
+
+/// `cangjie` 一节：仓颉 SDK 路径。
+const CANGJIE: &[Field] = &[string_field!("sdkPath", cangjie_sdk_path)];
 
 /// `keyboard` 一节：键位方案和改过的快捷键；命令名和按键写法由应用检查。
 const KEYBOARD: &[Field] = &[

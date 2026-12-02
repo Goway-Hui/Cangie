@@ -215,6 +215,7 @@ fn sample() -> State {
         vim_commands: vec!["%s/a/b/g".into(), "w".into()],
         vim_searches: vec!["\\<词\\>".into()],
         vim_keys_noticed: true,
+        debug_breakpoints: Default::default(),
         stay_outside_applications: true,
         panel_width: Some(360.0),
         preview_modes: [
@@ -239,6 +240,13 @@ fn sample() -> State {
     };
     state.set_remote_key("me@devbox:2200", "~/.ssh/工作 key");
     state.set_remote_key("build", "/keys/build");
+    state.remember_debug_breakpoints(
+        Path::new("/a/项目"),
+        vec![(
+            PathBuf::from("/a/项目/src/main.cj"),
+            vec![(4, 0, true), (9, 2, false)],
+        )],
+    );
     state.assign_badges();
     state
 }
