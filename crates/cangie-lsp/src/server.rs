@@ -35,6 +35,12 @@ impl Server {
 /// 因此不查询版本，只检查程序是否存在。
 pub const SERVERS: &[Server] = &[
     Server {
+        name: "LSPServer",
+        args: &[],
+        languages: &["cangjie"],
+        version: None,
+    },
+    Server {
         name: "rust-analyzer",
         args: &[],
         languages: &["rust"],
@@ -106,6 +112,7 @@ pub fn server_with_command(language: &str, configured: &str) -> Option<&'static 
 /// 返回打开文档时发送的协议语言标识。
 pub fn language_id<'a>(language: &'a str, file: &Path) -> &'a str {
     match language {
+        "cangjie" => "Cangjie",
         "tsx" => "typescriptreact",
         "javascript"
             if file
@@ -123,6 +130,8 @@ pub fn language_id<'a>(language: &'a str, file: &Path) -> &'a str {
 /// 各项取自对应内置服务器查找工作区或项目配置时读取的文件。
 pub fn root_markers(language: &str) -> &'static [&'static str] {
     match language {
+        // 仓颉语言服务器按 cjpm.toml 确定项目根目录。
+        "cangjie" => &["cjpm.toml"],
         // rust-analyzer 从 Cargo 清单加载整个 Cargo 工作区，非 Cargo 项目由
         // `rust-project.json` 描述。
         "rust" => &["Cargo.toml", "rust-project.json"],

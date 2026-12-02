@@ -25,6 +25,9 @@ fn defaults_preserve_python_priority_and_share_language_servers() {
         "javascriptreact"
     );
     assert_eq!(language_id("python", Path::new("a.py")), "python");
+    assert_eq!(names("cangjie"), ["LSPServer"]);
+    assert_eq!(language_id("cangjie", Path::new("main.cj")), "Cangjie");
+    assert_eq!(root_markers("cangjie"), ["cjpm.toml"]);
     assert_eq!(names("latex"), ["texlab"]);
     assert!(names("text").is_empty());
 }
@@ -53,7 +56,7 @@ fn servers_spell_their_commands_and_version_queries() {
         .collect();
     assert_eq!(
         unversioned,
-        ["basedpyright-langserver", "pyright-langserver"]
+        ["LSPServer", "basedpyright-langserver", "pyright-langserver"]
     );
 }
 

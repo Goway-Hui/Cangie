@@ -1,0 +1,73 @@
+# Cangjie
+language cangjie
+name Cangjie · 仓颉
+extensions cj cj.d
+files build.cj
+comment line //
+comment block /* */ nested
+indent-after "{(["
+editor single-quotes triple-quotes
+
+keywords keyword
+  as abstract break Bool case catch class const continue Rune do else enum extend for func false
+  from with foreign Float16 Float32 Float64 if in internal is init import interface Int8 Int16
+  Int32 Int64 IntNative let mut main macro match Nothing open operator override prop public
+  package private protected quote redef return spawn super static sealed inout struct synchronized
+  try this true type throw This unsafe Unit UInt8 UInt16 UInt32 UInt64 UIntNative var VArray
+  where while
+keywords builtin
+  Array String Hashable Equatable Comparable Iterator Range Option Result Some None ArrayList
+  HashMap HashSet println print
+
+role word capitalized -> type
+role word before ( -> function
+
+mode code
+  @spaces
+  /\/\*/                      comment push block-comment
+  /\/\/.*/                    comment
+  /#+"/                       string push raw-double delim "\"" "\"$"
+  /#+'/                       string push raw-single delim "'" "'$"
+  /"""/                       string push triple-double
+  /'''/                       string push triple-single
+  /"/                         string push double
+  /'/                         string push single
+  /@[A-Za-z_\xc0-\xff][A-Za-z0-9_.\x80-\xff]*/  decorator
+  @code-numbers
+  /[A-Za-z_\xc0-\xff][A-Za-z0-9_\x80-\xff]*/    word
+
+mode block-comment kind comment
+  /\/\*/                      comment push block-comment
+  /\*\//                      comment pop
+  /[^*\/]+/                   comment
+
+mode raw-double kind string until-delim
+mode raw-single kind string until-delim
+
+mode triple-double kind string
+  /\$\{/                      string push interpolation
+  /\\(?:x[0-9a-fA-F]{1,2}|u\{[0-9a-fA-F_ ]+\}|u[0-9a-fA-F]{1,4}|.|$)/  escape
+  /"""/                       string pop
+  /[^"$\\]+/                  string
+
+mode triple-single kind string
+  /\$\{/                      string push interpolation
+  /\\(?:x[0-9a-fA-F]{1,2}|u\{[0-9a-fA-F_ ]+\}|u[0-9a-fA-F]{1,4}|.|$)/  escape
+  /'''/                       string pop
+  /[^'$\\]+/                  string
+
+mode double kind string eol-pop
+  /\$\{/                      string push interpolation
+  /\\(?:x[0-9a-fA-F]{1,2}|u\{[0-9a-fA-F_ ]+\}|u[0-9a-fA-F]{1,4}|.|$)/  escape
+  /"/                         string pop
+  /[^"$\\]+/                  string
+
+mode single kind string eol-pop
+  /\$\{/                      string push interpolation
+  /\\(?:x[0-9a-fA-F]{1,2}|u\{[0-9a-fA-F_ ]+\}|u[0-9a-fA-F]{1,4}|.|$)/  escape
+  /'/                         string pop
+  /[^'$\\]+/                  string
+
+mode interpolation base code
+  /\{/                        text open
+  /\}/                        string close

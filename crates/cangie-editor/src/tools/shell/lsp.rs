@@ -152,7 +152,11 @@ impl Shell {
         let Some(configured) = configured else {
             return (cangie_lsp::servers_for(language))
                 .find_map(|server| {
-                    let program = self.find(server.name)?;
+                    let program = self.find(server.name).or_else(|| {
+                        (server.name == "LSPServer")
+                            .then(find_cangjie_lsp_server)
+                            .flatten()
+                    })?;
                     let args = server.args.iter().map(|&arg| arg.to_owned()).collect();
                     Some(Resolved {
                         program,
@@ -218,4 +222,35 @@ impl Shell {
             });
         VersionCheck::Failed(reason)
     }
+}
+
+/// 在本机仓颉 SDK 安装位置（`CANGJIE_HOME` 与 `~/.cjv`）中查找 `LSPServer`。
+#[allow(
+    clippy::disallowed_methods,
+    reason = "LSPServer is a local toolchain binary; remote roots are rejected before resolving"
+)]
+fn find_cangjie_lsp_server() -> Option<PathBuf> {
+    let exe = if cfg!(windows) {
+        "LSPServer.exe"
+    } else {
+        "LSPServer"
+    };
+    let mut candidates = Vec::new();
+    if let Some(home) = std::env::var_os("CANGJIE_HOME").filter(|v| !v.is_empty()) {
+        let root = PathBuf::from(home);
+        candidates.push(root.join("tools/bin").join(exe));
+        candidates.push(root.join("bin").join(exe));
+    }
+    if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
+        let cjv = PathBuf::from(home).join(".cjv");
+        candidates.push(cjv.join("bin").join(exe));
+        if let Ok(entries) = std::fs::read_dir(cjv.join("toolchains")) {
+            let mut dirs: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+            dirs.sort();
+            for dir in dirs {
+                candidates.push(dir.join("tools/bin").join(exe));
+            }
+        }
+    }
+    candidates.into_iter().find(|path| is_executable(path))
 }

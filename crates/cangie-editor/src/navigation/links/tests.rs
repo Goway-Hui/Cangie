@@ -55,11 +55,11 @@ fn urls_are_found_in_any_file() {
 fn markdown_links_cover_the_whole_form() {
     let link = "[Cangie](https://cangie.si)";
     assert_eq!(
-        at("见 [Wi^nc](https://cangie.si)。", true),
+        at("见 [Ca^ngie](https://cangie.si)。", true),
         address(link, "https://cangie.si")
     );
     assert_eq!(
-        at("见 [Cangie](https://wi^nc.si)。", true),
+        at("见 [Cangie](https://ca^ngie.si)。", true),
         address(link, "https://cangie.si")
     );
     assert_eq!(
@@ -88,14 +88,14 @@ fn markdown_links_cover_the_whole_form() {
 fn wikilinks_give_the_name_without_the_label() {
     let wiki = |name: &str| Target::Wiki(name.to_owned());
     assert_eq!(
-        at("见 [[wi^nc]]。", true),
+        at("见 [[ca^ngie]]。", true),
         Some(("[[cangie]]".to_owned(), wiki("cangie")))
     );
     assert_eq!(
         at("[[a]] [[cangie.csv#表 | 显示^]]", true).map(|(_, target)| target),
         Some(wiki("cangie.csv#表"))
     );
-    assert_eq!(at("[[wi^nc]]", false), None);
+    assert_eq!(at("[[ca^ngie]]", false), None);
     assert_eq!(at("[[^]]", true), None);
     assert_eq!(at("[[a]]^ b", true), None);
 }

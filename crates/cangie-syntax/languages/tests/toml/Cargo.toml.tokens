@@ -1,9 +1,9 @@
   1 | [package]
     | ^^^^^^^^^ heading
-  2 | name = "winc" # comment
+  2 | name = "cangie" # comment
     | ^^^^ property
-    |        ^^^^^^ string
-    |               ^^^^^^^^^ comment
+    |        ^^^^^^^^ string
+    |                 ^^^^^^^^^ comment
   3 | version = "0.2.0"
     | ^^^^^^^ property
     |           ^^^^^^^ string

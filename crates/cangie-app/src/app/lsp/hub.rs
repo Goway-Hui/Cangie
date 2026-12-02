@@ -5,7 +5,7 @@
 //! 收件箱；窗口的文档关联、未完成的请求和界面状态由各窗口的 [`super::Manager`] 保存。
 
 use std::collections::HashMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use cangie_editor::DocumentId;
@@ -673,6 +673,7 @@ fn spawn(key: &ServerKey, wake: u64, launch: &Launch) -> Result<Client, String> 
         move || {
             let mut command = shell.command(&program);
             command.args(args);
+            apply_cangjie_lsp_env(&program, &mut command);
             Ok(command)
         },
         move || {
@@ -682,4 +683,66 @@ fn spawn(key: &ServerKey, wake: u64, launch: &Launch) -> Result<Client, String> 
         },
     )
     .map_err(|error| error.to_string())
+}
+
+/// 启动仓颉 `LSPServer` 时补齐 SDK 环境变量与动态库搜索路径。
+#[allow(
+    clippy::disallowed_methods,
+    reason = "LSPServer runs locally and probes local Cangjie SDK directories"
+)]
+fn apply_cangjie_lsp_env(program: &Path, command: &mut std::process::Command) {
+    let is_cangjie_lsp = program
+        .file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name == "LSPServer" || name.eq_ignore_ascii_case("LSPServer.exe"));
+    if !is_cangjie_lsp {
+        return;
+    }
+    let resolved = std::fs::canonicalize(program).unwrap_or_else(|_| program.to_path_buf());
+    let mut roots = Vec::new();
+    if let Some(root) = resolved.ancestors().nth(3) {
+        roots.push(root.to_path_buf());
+    }
+    if let Some(home) = std::env::var_os("CANGJIE_HOME").filter(|v| !v.is_empty()) {
+        roots.push(PathBuf::from(home));
+    }
+    if let Some(sdk) = roots.iter().find(|root| root.join("tools/bin").is_dir())
+        && std::env::var_os("CANGJIE_HOME").is_none()
+    {
+        command.env("CANGJIE_HOME", sdk);
+    }
+    #[cfg(target_os = "linux")]
+    {
+        if let Some(home) = std::env::var_os("HOME") {
+            let cjv = PathBuf::from(home).join(".cjv");
+            roots.push(cjv.clone());
+            if let Ok(entries) = std::fs::read_dir(cjv.join("toolchains")) {
+                roots.extend(entries.flatten().map(|e| e.path()));
+            }
+        }
+        let dirs: Vec<PathBuf> = roots
+            .into_iter()
+            .flat_map(|root| {
+                [
+                    root.join("lib"),
+                    root.join("tools/lib"),
+                    root.join("tools/lib/third_party/llvm/lib"),
+                    root.join("third_party/llvm/lib"),
+                ]
+            })
+            .filter(|dir| dir.is_dir())
+            .collect();
+        if !dirs.is_empty()
+            && let Ok(joined) = std::env::join_paths(
+                dirs.into_iter().chain(
+                    std::env::var_os("LD_LIBRARY_PATH")
+                        .as_deref()
+                        .into_iter()
+                        .flat_map(std::env::split_paths),
+                ),
+            )
+        {
+            command.env("LD_LIBRARY_PATH", joined);
+        }
+    }
 }

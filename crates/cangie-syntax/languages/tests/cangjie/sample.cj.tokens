@@ -1,0 +1,73 @@
+  1 | package demo
+    | ^^^^^^^ keyword
+  2 | 
+  3 | import std.collection.*
+    | ^^^^^^ keyword
+  4 | 
+  5 | /* Outer /* nested */ comment */
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment
+  6 | @Derive[ToString]
+    | ^^^^^^^ decorator
+    |         ^^^^^^^^ type
+  7 | public class Greeter {
+    | ^^^^^^ keyword
+    |        ^^^^^ keyword
+    |              ^^^^^^^ type
+  8 |     private let name: String
+    |     ^^^^^^^ keyword
+    |             ^^^ keyword
+    |                       ^^^^^^ builtin
+  9 | 
+ 10 |     public init(name: String) {
+    |     ^^^^^^ keyword
+    |            ^^^^ keyword
+    |                       ^^^^^^ builtin
+ 11 |         this.name = name
+    |         ^^^^ keyword
+ 12 |     }
+ 13 | 
+ 14 |     public func greet(count: Int64): Unit {
+    |     ^^^^^^ keyword
+    |            ^^^^ keyword
+    |                 ^^^^^ function
+    |                              ^^^^^ keyword
+    |                                      ^^^^ keyword
+ 15 |         let msg = "Hello, ${this.name}! count=${count + 1}"
+    |         ^^^ keyword
+    |                   ^^^^^^^^^^ string
+    |                             ^^^^ keyword
+    |                                      ^^^^^^^^^^^ string
+    |                                                         ^ number
+    |                                                          ^^ string
+ 16 |         let raw = #"raw \n string"#
+    |         ^^^ keyword
+    |                   ^^^^^^^^^^^^^^^^^ string
+ 17 |         let multi = """
+    |         ^^^ keyword
+    |                     ^^^ string
+ 18 |             line 1 ${msg}
+    | ^^^^^^^^^^^^^^^^^^^^^ string
+    |                         ^ string
+ 19 |             """
+    | ^^^^^^^^^^^^^^^ string
+ 20 |         println(raw)
+    |         ^^^^^^^ builtin
+ 21 |         println(multi)
+    |         ^^^^^^^ builtin
+ 22 |     }
+ 23 | }
+ 24 | 
+ 25 | main(): Int64 {
+    | ^^^^ keyword
+    |         ^^^^^ keyword
+ 26 |     let g = Greeter("Cangjie")
+    |     ^^^ keyword
+    |             ^^^^^^^ type
+    |                     ^^^^^^^^^ string
+ 27 |     g.greet(42)
+    |       ^^^^^ function
+    |             ^^ number
+ 28 |     return 0
+    |     ^^^^^^ keyword
+    |            ^ number
+ 29 | }
