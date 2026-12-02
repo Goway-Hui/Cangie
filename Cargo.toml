@@ -8,8 +8,8 @@ edition = "2024"
 rust-version = "1.89"
 publish = false
 license = "GPL-3.0-or-later"
-repository = "https://github.com/DEEIX-AI/Cangie"
-homepage = "https://cangie.si"
+repository = "https://github.com/Goway-Hui/Cangie"
+homepage = "https://github.com/Goway-Hui/Cangie"
 
 [workspace.dependencies]
 cangie-config = { path = "crates/cangie-config" }

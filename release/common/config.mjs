@@ -41,7 +41,7 @@ function main() {
   else process.stdout.write(`${JSON.stringify(config)}\n`);
   if (process.env.GITHUB_ENV) {
     appendFileSync(process.env.GITHUB_ENV,
-      `CANGIE_UPDATE_CHANNELS=${config.updateChannels}\nWINC_UPDATE_PUBLIC_KEY=${config.updatePublicKey}\n`);
+      `CANGIE_UPDATE_CHANNELS=${config.updateChannels}\nCANGIE_UPDATE_PUBLIC_KEY=${config.updatePublicKey}\n`);
   }
 }
 
